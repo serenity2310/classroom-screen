@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teacher window: student drawings</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,"Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:700;color:#4A3B32;background:#FBF4EB;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #D9C9B9;background:#fff;border-radius:16px;padding:5px 13px}
+button:hover{background:#FAE6D7}button.on{background:#C4552A;border-color:#C4552A;color:#fff}
+:focus-visible{outline:3px solid #E9A27F;outline-offset:2px}
+header{position:sticky;top:0;background:#FFFDFA;border-bottom:1px solid #EADFD3;display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 12px;z-index:2}
+header b{font-size:16px;margin-right:auto}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:12px}
+.pan{background:#fff;border:2px solid #EADFD3;border-radius:14px;overflow:hidden}
+.pan.fin{border-color:#7FA06A}.pan.off{opacity:.55}
+.pan canvas{width:100%;display:block;background:#2F5E49 url(chalk-green.jpg) center/cover}
+.pf{display:flex;flex-wrap:wrap;gap:5px;padding:7px;align-items:center}.pn{flex:1 1 100%;overflow-wrap:anywhere}
+.pf button{padding:2px 10px;font-size:13px}
+.msg{padding:50px 20px;text-align:center;color:#7A675B;font-size:17px}
+#t{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#4A3B32;color:#fff;border-radius:18px;padding:8px 18px;display:none}
+</style>
+</head>
+<body>
+<header><b id="n">Student drawings</b><button id="show"></button><button id="names"></button><button id="lock"></button></header>
+<div id="g" data-names="always"></div><div class="msg" id="m">Connecting…</div><div id="t" role="status"></div>
+<script type="module">
+const $ = s => document.querySelector(s), room = new URLSearchParams(location.search).get('r') || ''; let D, tt, ack;
+const say = m => { $('#t').textContent = m; $('#t').style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => $('#t').style.display = 'none', 3000); };
+const ch = new BroadcastChannel('classroom-screen'); ch.onmessage = e => { if (e.data.type === 'ok') { clearTimeout(ack); say(e.data.text); } };
+try {
+  const L = await import('./board.js');
+  const put = p => { ch.postMessage({ type: 'put', room, p }); clearTimeout(ack); ack = setTimeout(() => say('Classroom Screen is not open in this browser.'), 2500); };
+  const draw = L.panels($('#g'), [['Put on board', 'Put this drawing on the blackboard', put], ['Clear', 'Clear this drawing', p => L.wipe(room, p.id)], ['Remove', 'Remove this student from the board', p => confirm(`Remove ${p.name}? Their drawing is deleted and they cannot join again.`) && L.kick(room, p.id)]]);
+  const T = (id, on, off, k, d) => { const v = D.state[k] ?? d; $(id).textContent = v ? on : off; $(id).classList.toggle('on', !!v); $(id).onclick = () => L.setState(room, { [k]: !v }); };
+  await L.watch(room, d => { if (!d) { $('#g').replaceChildren(); $('#m').style.display = 'block'; $('#m').textContent = 'This drawing board is closed. You can close this window.'; document.querySelectorAll('header button').forEach(b => b.hidden = true); return; }
+    D = d; const n = d.players.length; $('#n').textContent = `${n} joined, ${d.players.filter(p => p.done).length} done`; $('#m').style.display = n ? 'none' : 'block'; $('#m').textContent = 'Waiting for students to join…';
+    T('#show', 'Showing to class', 'Show to class', 'show', false); T('#names', 'Names on', 'Names off', 'names', true); T('#lock', 'Drawing paused', 'Pause drawing', 'lock', false); draw(d); }, () => { $('#m').style.display = 'block'; $('#m').textContent = 'The connection was refused. Please close this window and open it again.'; });
+} catch (e) { console.warn(e); $('#m').textContent = 'Could not connect. Please check your internet and refresh.'; }
+</script>
+</body>
+</html>

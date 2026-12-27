@@ -144,6 +144,22 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.6;st
 .rb.go:hover{background:var(--terra-d)}.rb:not(.go):hover{background:var(--peach)}
 .rb svg{width:1.25em;height:1.25em;fill:currentColor;stroke-linejoin:round;stroke:currentColor;stroke-width:1.5}
 .done .clk b,.done .clk i{color:var(--terra)}
+/* student drawings */
+.draw{padding:.8em 1em}
+.draw h3{margin:0 0 .4em;font-size:1.25em;display:flex;justify-content:space-between;gap:1em;align-items:baseline}
+.draw h3 small{font-size:.7em;color:var(--soft)}
+.dj{display:flex;gap:1em;align-items:center}
+.dj .qr{width:11em;height:11em;border-radius:.5em;flex:none}
+.dj p{margin:.2em 0;font-weight:700}.dj .url{font-size:.8em;color:var(--soft);overflow-wrap:anywhere;user-select:text}
+.dj .cnt{font-size:1.5em;font-weight:800;color:var(--terra-d)}
+.pans{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:.6em}
+.pan{border:.13em solid var(--line);border-radius:.7em;overflow:hidden;background:#fff}
+.pan.fin{border-color:#7FA06A}.pan.off{opacity:.6}
+.pan canvas{width:100%;display:block;background:#2F5E49 url(chalk-green.jpg) center/cover}
+.pf{display:flex;align-items:center;gap:.3em;padding:.2em .4em;font-weight:700}
+.pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9em}
+.pf button{border:0;background:var(--peach);color:var(--terra-d);border-radius:.6em;font-weight:800;font-size:.75em;padding:.15em .6em}
+.card.img.bare{background:none;box-shadow:none;border-radius:0}
 /* text */
 .text{padding:.7em 1em;min-height:2.6em}
 .text [contenteditable]{outline:0;user-select:text;cursor:text;min-height:1.4em;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
@@ -232,7 +248,7 @@ score:'M4 20V11h4v9M10 20V5h4v15M16 20v-6h4v6',image:'M5 4h14a2 2 0 0 1 2 2v12a2
 dice:'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3M8.500 8.500h.01M12 12h.01M15.500 15.500h.01',
 timer:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 9v4l2.500 1.500M9.500 2.500h5',text:'M5 7V5h14v2M12 5v14M9 19h6',
 bg:'M4 5h16v11H4zM8 20h8M12 16v4',sound:'M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',
-backup:'M12 4v10M8 10.500l4 4 4-4M5 19h14',eye:'M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',star:'M12 4l2.300 5 5.500.6-4.100 3.700 1.200 5.400L12 16l-4.900 2.700 1.200-5.400L4.200 9.600 9.700 9z',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',edit:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+backup:'M12 4v10M8 10.500l4 4 4-4M5 19h14',eye:'M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',star:'M12 4l2.300 5 5.500.6-4.100 3.700 1.200 5.400L12 16l-4.900 2.700 1.200-5.400L4.200 9.600 9.700 9z',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',brush:'M14.500 5.500l4 4L10 18l-4.500.500L6 14zM12.500 7.500l4 4M4 21h9',edit:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
 play:'M8 5l11 7l-11 7z',pause:'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z',stop:'M7 7h10v10H7z',bin:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',lock:'M7 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1M8.500 11V8a3.500 3.500 0 0 1 7 0v3',
 copy:'M9 9h10v11H9zM15 9V4H5v11h4',zoom:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l4 4M11 8v6M8 11h6',plus:'M12 5v14M5 12h14',close:'M6 6l12 12M18 6L6 18',reset:'M5 12a7 7 0 1 0 2-5M5 4v4h4',swap:'M4 8h14l-3-3M20 16H6l3 3'};
 function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');
@@ -304,14 +320,14 @@ async function paintBg(){const b=B(),e=$('#bg');if(!b){e.style.background=BG.gre
   if(b.bg.startsWith('img:')){const u=await url(b.bg.slice(4));e.style.background=`url("${u}") center/cover`}else e.style.background=(BG[b.bg]||BG.green)[1]}
 
 /* ---------- widgets ---------- */
-const DEF={groups:{w:660,base:720},score:{w:560,base:560,by:'groups',run:'🚀'},timer:{w:420,base:620,secs:60},text:{w:460,base:460,fs:26,html:''},image:{w:480,base:480}};
+const DEF={groups:{w:660,base:720},score:{w:560,base:560,by:'groups',run:'🚀'},timer:{w:420,base:620,secs:60},text:{w:460,base:460,fs:26,html:''},image:{w:480,base:480},draw:{w:600,base:600}};
 let scale=1,VW=1600,VH=780;
 function fit(){const a=$('#area').getBoundingClientRect();scale=Math.min(a.width/1600,a.height/780);VW=a.width/scale;VH=a.height/scale;const s=$('#stage');s.style.width=VW+'px';s.style.height=VH+'px';s.style.transform=`scale(${scale})`}
 /* show every widget inside the window without changing where it was saved */
 function posAll(){const b=B();if(b)for(const w of b.widgets){const e=el(w.id);if(!e)continue;const p=clampXY(w,e.offsetHeight);e.style.left=p.x+'px';e.style.top=p.y+'px'}if(sel)place(sel)}
 const clampXY=(w,hh)=>({x:Math.round(Math.max(0,Math.min(Math.max(0,VW-w.w),w.x))),y:Math.round(Math.max(0,Math.min(Math.max(0,VH-Math.max(50,hh)),w.y)))});
 addEventListener('resize',()=>{fit();posAll()});
-function add(type,x={}){const b=B();if(!b)return;const n=b.widgets.length;const first=!b.widgets.some(q=>q.type===type)&&{groups:[40,90],score:[720,90],timer:[720,540],text:[40,600],image:[1130,330]}[type];const w={id:uid(),type,x:first?first[0]:120+(n*70)%700,y:first?first[1]:110+(n*45)%300,...clone(DEF[type]),...x};delete w.base;b.widgets.push(w);sel=w.id;save();render();return w}
+function add(type,x={}){const b=B();if(!b)return;const n=b.widgets.length;const first=!b.widgets.some(q=>q.type===type)&&{groups:[40,90],score:[720,90],timer:[720,540],text:[40,600],image:[1130,330],draw:[420,90]}[type];const w={id:uid(),type,x:first?first[0]:120+(n*70)%700,y:first?first[1]:110+(n*45)%300,...clone(DEF[type]),...x};delete w.base;b.widgets.push(w);sel=w.id;save();render();return w}
 function setPts(e,id){const c=C(),v=c.scores[id]||0,q=Math.min(100,v/c.target*100),f=e.querySelector('.fill'),m=e.querySelector('.run');if(f)f.style.width=q+'%';if(m)m.style.left=q+'%';e.querySelector('.pts').textContent=v;e.classList.toggle('won',v>=c.target);return e}
 function addPts(id,d,name){const c=C(),o=c.scores[id]||0,v=Math.max(0,o+d*c.step);if(v===o)return;c.scores[id]=v;save();document.querySelectorAll(`[data-pts="${id}"]`).forEach(e=>setPts(e,id));if(o<c.target&&v>=c.target)celebrate(name()||'Team',c.target);else play(d>0?'plus':'minus')}
 const pm=(id,d,name)=>h('button',{class:'pm','aria-label':(d>0?'Give points to ':'Take points from ')+name(),onclick:()=>addPts(id,d,name)},d>0?'+':'−');
@@ -336,7 +352,7 @@ function render(){fit();top_();dock();paintBg();const st=$('#stage');st.replaceC
   if(!b){st.append(h('div',{id:'hello'},h('div',{},h('h1',{},'Classroom Screen'),h('p',{},'Add your classes to begin. Each class keeps its own students, groups, boards, and scores.'),h('button',{class:'btn p',onclick:dlgClasses},'Add classes'),' ',h('button',{class:'btn',onclick:importBackup},'Open a backup'))));return}
   b.widgets.forEach((w,i)=>{if(!covered(w))st.append(build(w,i))});for(const w of b.widgets)if(w.type==='groups'&&el(w.id).offsetHeight>VH)fitBoard(w);posAll();if(sel)place(sel)}
 function build(w,i){const e=h('div',{class:'w'+(w.id===sel?' sel':'')+(w.lock?' locked':''),style:`left:${w.x}px;top:${w.y}px;width:${w.w}px;font-size:${fs(w)}px;z-index:${i+1}`});
-  e.dataset.id=w.id;const body=h('div',{class:'card '+(w.type==='image'?'img':w.type)});
+  e.dataset.id=w.id;const body=h('div',{class:'card '+(w.type==='image'?'img'+(w.bare?' bare':''):w.type)});
   e.append(body,h('div',{class:'frame'}),tools(w),h('div',{class:'rz',title:'Drag to resize',onpointerdown:ev=>resize(ev,w,e)}));
   if(w.type==='groups'||w.type==='score'){e.append(h('div',{class:'rs e',title:'Drag to change the width only',onpointerdown:ev=>resize(ev,w,e,'e')}),h('div',{class:'rs s',title:'Drag to change the height only',onpointerdown:ev=>resize(ev,w,e,'s')}));if(w.h)body.style.minHeight=w.h+'px'}
   VIEW[w.type](w,body);e.addEventListener('pointerdown',ev=>grab(ev,w,e));return e}
@@ -366,6 +382,7 @@ function tools(w){const t=h('div',{class:'tools'}),upd=()=>{save();redraw([w.typ
   if(w.type==='score')t.append(
     h('select',{'aria-label':'Who scores',onchange(){w.by=this.value;upd()}},h('option',{value:'groups',selected:w.by==='groups'},'By group'),h('option',{value:'students',selected:w.by==='students'},'By student')),
     h('select',{'aria-label':'Marker',onchange(){w.run=this.value;upd()}},['🚀','🐱','🐟','🐰','🚗','⭐'].map(x=>h('option',{value:x,selected:x===w.run},x))),...scoreTools(),...(w.by==='groups'&&B().widgets.some(x=>x.type==='groups')?[mergeBtn()]:[]));
+  if(w.type==='draw'&&S.room&&DR.D){const st=DR.D.state,set=o=>()=>DR.L.setState(S.room,o);t.append(tb('copy','Copy link',copyLink),tb('edit','Teacher window',teacherWin),tb('eye',st.show?'Hide from class':'Show to class',set({show:!st.show}),{on:st.show}),h('button',{class:'tb'+(st.names!==false?' on':''),title:'Show or hide student names',onclick:set({names:st.names===false})},'Names'),h('button',{class:'tb'+(st.lock?' on':''),title:'Stop students from drawing for now',onclick:set({lock:!st.lock})},st.lock?'Resume':'Pause'),h('button',{class:'tb',onclick:finishDraw},'Finish'))}
   if(w.type==='image')t.append(tb('zoom','Enlarge',()=>enlarge(w.img)));
   if(w.type==='text'){const cmd=(c,v)=>e=>{e.preventDefault();const d=el(w.id).querySelector('[contenteditable]');if(document.activeElement!==d)d.focus();document.execCommand(c,false,v);w.html=clean(d.innerHTML);save()};
     const size=n=>()=>{w.fs=Math.max(12,Math.min(120,w.fs+n));el(w.id).style.fontSize=w.fs+'px';save()};
@@ -376,7 +393,7 @@ function tools(w){const t=h('div',{class:'tools'}),upd=()=>{save();redraw([w.typ
     tb('bin','Remove from board',()=>undoable('Removed from this board.',()=>{const b=B();b.widgets=b.widgets.filter(x=>x!==w);sel=null}),{iconOnly:1}));return t}
 
 const VIEW={
-image(w,c){const i=h('img',{alt:(S.imgs.find(x=>x.id===w.img)||{}).name||'Image',draggable:false});c.append(i);url(w.img).then(u=>i.src=u);c.ondblclick=()=>enlarge(w.img)},
+image(w,c){const i=h('img',{alt:w.label||(S.imgs.find(x=>x.id===w.img)||{}).name||'Image',draggable:false});c.append(i);url(w.img).then(u=>i.src=u);c.ondblclick=()=>enlarge(w.img)},
 groups(w,c){const k=C();if(!allSt(k).length){c.append(h('div',{class:'empty'},'No students yet.',h('br'),h('br'),h('button',{class:'go-b',onclick:dlgGroups},'Add students')));return}
   const mem=(list,to,num)=>{const m=h('div',{class:'mem'});m.dataset.drop=to;list.forEach((s,i)=>{const e=h('div',{class:'st'+(k.hits.includes(s.id)?' hit':''),title:'Click to highlight, or drag to move',tabIndex:0,role:'button',onkeydown(e){if(e.target===this&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleHit(s.id)}},onpointerdown:e=>dragSt(e,s)},num&&h('b',{},i+1),h('span',{},s.n),
       h('button',{class:'x',title:'Remove '+s.n,'aria-label':'Remove '+s.n,onclick:()=>undoable(s.n+' removed.',()=>pull(C(),s.id))},'×'));e.dataset.sid=s.id;m.append(e)});return m};
@@ -402,6 +419,11 @@ timer(w,c){const r=rt[w.id]=rt[w.id]||{left:w.secs,end:0};const NS='http://www.w
   const turn=(i,d)=>()=>{if(r.end)return;const a=[...str(Math.max(0,Math.ceil(r.left)))].map(Number),m=i===2?6:10;a[i]=(a[i]+d+m)%m;setT((a[0]*10+a[1])*60+a[2]*10+a[3])};
   const N=['tens of minutes','minutes','tens of seconds','seconds'],col=i=>h('div',{class:'dg'},h('button',{'aria-label':'More '+N[i],onclick:turn(i,1)},'+'),dig[i],h('button',{'aria-label':'Fewer '+N[i],onclick:turn(i,-1)},'−'));
   c.append(sv,h('div',{},h('div',{class:'clk'},col(0),col(1),h('i',{},':'),col(2),col(3)),h('div',{class:'pre'},[30,60,90,120,180,300].map(n=>h('button',{title:'Set the timer',onclick:()=>setT(n)},Math.floor(n/60)+':'+two(n%60))))),h('div',{class:'tcol'},go,h('button',{class:'rb',title:'Reset','aria-label':'Reset',onclick(){r.end=0;r.left=w.secs;r.draw()}},ic('stop'))));r.draw()},
+draw(w,c){if(!S.room){c.append(h('div',{class:'empty'},'Students join with a link and draw on their own device.',h('br'),h('br'),h('button',{class:'go-b',onclick:startDraw},'Start drawing time')));return}
+  if(!DR.D){c.append(h('div',{class:'empty'},DR.err||'Connecting…',DR.err&&h('br'),DR.err&&h('button',{class:'go-b',style:'margin-top:.8em',onclick(){DR.room=null;DR.err='';linkDraw()}},'Try again')));linkDraw();return}
+  const D=DR.D,n=D.players.length,cnt=h('small',{},`${n} joined, ${D.players.filter(p=>p.done).length} done`);
+  if(D.state.show){c.append(h('h3',{},'Our drawings',cnt),n?DR.box:h('div',{class:'empty'},'Waiting for students to join…'))}
+  else{const q=h('div',{class:'qr'});if(DR.qr)q.replaceWith(DR.qr);c.append(h('h3',{},'Drawing time!'),h('div',{class:'dj'},DR.qr||q,h('div',{},h('p',{},'Scan the code or open the link your teacher sends.'),h('p',{class:'cnt'},cnt.textContent),h('p',{class:'url'},DR.url.replace(/^https?:\/\//,'')))))}},
 text(w,c){const d=h('div',{contentEditable:'true',spellcheck:false,'aria-label':'Text',oninput(){w.html=clean(d.innerHTML);save()},onpaste(e){const t=e.clipboardData.getData('text/plain');e.preventDefault();e.stopPropagation();if(t)document.execCommand('insertText',false,t)}});d.innerHTML=clean(w.html||'');c.append(d)}};
 setInterval(()=>{for(const k in rt){const r=rt[k];if(!r||!r.end)continue;r.left=(r.end-Date.now())/1000;if(r.left<=0){r.left=0;r.end=0;play('timer')}r.draw&&r.draw()}},200);
 function clean(html){const d=new DOMParser().parseFromString(html,'text/html'),ok=['B','STRONG','I','EM','U','DIV','P','BR','SPAN','FONT'];
@@ -426,6 +448,34 @@ function pickFrom(gid){if(spinning)return;const c=C(),g=c.groups.find(x=>x.id===
     mark(null);spinning=false;const k=S.classes.find(x=>x.id===c.id);if(!k||!allSt(k).some(s=>s.id===win))return;const kg=k.groups.find(x=>x.id===gid);if(kg)kg.last=win;else k.last=win;
     if(!k.hits.includes(win))k.hits.push(win);if(!k.picked.includes(win))k.picked.push(win);save();play('pick');if(C()===k){paintHits();document.querySelectorAll(`[data-sid="${win}"]`).forEach(e=>{e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),600)})}};go()}
 
+/* ---------- student drawing board ---------- */
+const DR={D:null,L:null,room:null,url:'',qr:null,err:''};
+async function drawLib(){if(DR.L)return DR.L;if(!location.protocol.startsWith('http'))throw new Error('Open Classroom Screen from its web address to use the drawing board.');
+  try{return DR.L=await import('./board.js')}catch(e){console.warn(e);throw new Error('Could not connect. Please check your internet.')}}
+const drawing=()=>{const b=B();return b&&b.widgets.some(w=>w.type==='draw')};
+const showDraw=()=>{if(drawing()){redraw(['draw']);for(const w of B().widgets)if(w.type==='draw')retool(w)}};
+async function startDraw(ev){const b=ev&&ev.currentTarget;if(b)b.disabled=true;try{const L=await drawLib();S.room=await L.create();save();DR.room=null;DR.D=null;await linkDraw()}catch(e){toast(e.code==='PERMISSION_DENIED'?'The database refused the request.':e.message);if(b)b.disabled=false}}
+async function linkDraw(){const room=S.room;if(!room||DR.room===room)return;DR.room=room;if(DR.stop){DR.stop();DR.stop=null}
+  try{const L=await drawLib();DR.url=L.joinUrl(room);DR.qr=await L.qr(DR.url,440);DR.box=h('div',{class:'pans'});DR.paint=L.panels(DR.box,[['Put on board','Put this drawing on the board',p=>putDrawing(p)]]);
+    const stop=await L.watch(room,D=>{if(S.room!==room)return;if(!D){S.room=null;DR.D=null;DR.room=null;save();showDraw();return}const was=DR.D&&DR.D.state;DR.D=D;DR.paint(D);const k=x=>x&&[x.show,x.names,x.lock].join();if(!was||k(was)!==k(D.state))showDraw();else if(drawing())redraw(['draw'])},e=>{DR.err='The connection was refused.';DR.D=null;showDraw()});
+    if(S.room===room)DR.stop=stop;else stop()}
+  catch(e){DR.err=e.message;DR.room='failed';showDraw()}}
+async function copyLink(){try{await navigator.clipboard.writeText(DR.url);toast('Link copied. Paste it in the Zoom chat.')}catch(e){dlg('Link for students',h('input',{type:'text',value:DR.url,readOnly:true,onfocus(){this.select()}}))}}
+function teacherWin(){const x=window.open('draw-teacher.html?r='+S.room,'cs-teacher','popup,width=820,height=720');if(!x)toast('The browser blocked the teacher window. Please allow pop-ups for this page.')}
+const onChalk=b=>b.bg==='chalk'||b.bg==='black';
+async function drawPic(p,b){const names=!DR.D||DR.D.state.names!==false,L=await drawLib(),x=await L.picture(p.s,{name:names?p.name:'',solid:!onChalk(b)});if(!x)return null;return{img:await putBlob(x.blob),r:x.r,bare:true,label:names?'Drawing by '+p.name:'Student drawing'}}
+/* the first empty place on the board, or the least covered one */
+function freeSpot(w,hh){const R=B().widgets.map(x=>{const e=el(x.id);return e&&[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]}).filter(Boolean);let best=null,min=1e12;
+  for(let y=14;y<=VH-hh-8;y+=30)for(let x=14;x<=VW-w-8;x+=30){const o=R.reduce((n,[a,b,c,d])=>n+Math.max(0,Math.min(x+w,a+c)-Math.max(x,a)+8)*Math.max(0,Math.min(y+hh,b+d)-Math.max(y,b)+8),0);if(o<min){min=o;best={x,y};if(!o)return best}}return best||{x:40,y:40}}
+async function putDrawing(p){const b=B();if(!b)return;const m=await drawPic(p,b);if(!m){toast('There is nothing on this drawing yet.');return false}const w=Math.round(Math.min(300,300*m.r)),at=freeSpot(w,w/m.r),keep=sel;delete m.r;add('image',{...m,w,...at});if(keep)select(keep);toast('The drawing is on the board.');return true}
+function finishDraw(){const n=DR.D?DR.D.players.filter(p=>p.s.length).length:0;const end=async keep=>{const room=S.room,ps=DR.D?DR.D.players.filter(p=>p.s.length):[];shut();
+    if(keep&&ps.length){const c=C(),b=newBoard('chalk');b.name='Drawings';const cols=Math.ceil(Math.sqrt(ps.length*VW/VH)),rows=Math.ceil(ps.length/cols),cw=VW/cols,rh=(VH-20)/rows;let i=0;for(const p of ps){const m=await drawPic(p,b);if(!m)continue;const w=Math.min(cw-24,(rh-24)*m.r);const x=(i%cols)*cw+(cw-w)/2,y=10+Math.floor(i/cols)*rh+(rh-w/m.r)/2;delete m.r;b.widgets.push({id:uid(),type:'image',x:Math.round(x),y:Math.round(y),w:Math.round(w),...m});i++}
+      if(b.widgets.length){c.boards.push(b);S.board=c.boards.length-1;sel=null}}
+    if(DR.stop){DR.stop();DR.stop=null}S.room=null;DR.D=null;DR.room=null;for(const c of S.classes)for(const b of c.boards)b.widgets=b.widgets.filter(w=>w.type!=='draw');save();render();toast(keep&&ps.length?'The drawings are on a new board called ‘Drawings’.':'Drawing time is over.');
+    try{await DR.L.close(room)}catch(e){console.warn(e);toast('The board is closed here, but the online copy could not be deleted.')}};
+  dlg('Finish drawing time?',h('p',{},'Students are disconnected and the online copy of their drawings is deleted. Drawings already on your boards stay until you remove them.'),h('div',{class:'rowf'},n?h('button',{class:'btn p',onclick:()=>end(true)},`Keep all ${n} on a new board`):null,h('button',{class:'btn'+(n?'':' p'),onclick:()=>end(false)},n?'Finish without keeping the rest':'Finish'),h('button',{class:'btn',onclick:shut},'Cancel')))}
+if('BroadcastChannel' in window){const ch=new BroadcastChannel('classroom-screen');ch.onmessage=async e=>{const d=e.data;if(d&&d.type==='put'&&d.room===S.room){const ok=await putDrawing(d.p);ch.postMessage({type:'ok',text:ok?'It is on the blackboard now.':'There is nothing on this drawing yet.'})}}}
+
 /* ---------- drag students ---------- */
 function pull(c,id){for(const l of [...c.groups.map(g=>g.members),c.pool]){const i=l.findIndex(s=>s.id===id);if(i>=0)return l.splice(i,1)[0]}}
 function dragSt(ev,s){if(ev.target.closest('.x')||ev.button||spinning)return;ev.preventDefault();const row=ev.currentTarget,x0=ev.clientX,y0=ev.clientY;let g=null,over=null;
@@ -446,7 +496,7 @@ function top_(){const c=C(),t=$('#top');t.replaceChildren();if(c){t.append(h('se
     t.append(tb('plus','Add a board',()=>{c.boards.push(newBoard(B().bg));S.board=c.boards.length-1;sel=null;save();render()},{iconOnly:1}));
     if(c.boards.length>1)t.append(tb('bin','Remove this board',()=>undoable('Board removed.',()=>{c.boards.splice(S.board,1);S.board=Math.max(0,S.board-1);sel=null}),{iconOnly:1}))}
   t.append(h('div',{class:'sp'}),c&&tb('star','New lesson',newLesson,{title:'New lesson: reset scores, highlights, and group names'}),tb('edit','Classes',dlgClasses),tb('sound','Sounds',dlgSounds),tb('backup','Backup',dlgBackup),c&&tb('eye','Hide toolbars',()=>{select(null);bars(false)},{iconOnly:1,title:'Hide the toolbars (Esc brings them back)'}),tb('full','Full screen',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(),{iconOnly:1}));t.querySelectorAll('null').forEach(x=>x.remove());[...t.childNodes].forEach(x=>{if(x.nodeType===3)x.remove()})}
-function dock(){const d=$('#dock');d.replaceChildren();d.style.display=C()?'':'none';d.append(tb('groups','Groups',()=>add('groups')),tb('score','Scoreboard',()=>{C().merge=false;add('score')}),tb('image','Images',dlgLib),tb('timer','Timer',()=>add('timer')),tb('text','Text',()=>{const w=add('text');el(w.id).querySelector('[contenteditable]').focus()}),tb('bg','Background',dlgBg))}
+function dock(){const d=$('#dock');d.replaceChildren();d.style.display=C()?'':'none';d.append(tb('groups','Groups',()=>add('groups')),tb('score','Scoreboard',()=>{C().merge=false;add('score')}),tb('image','Images',dlgLib),tb('timer','Timer',()=>add('timer')),tb('brush','Drawing',()=>{const x=B().widgets.find(w=>w.type==='draw');if(x)select(x.id);else add('draw')}),tb('text','Text',()=>{const w=add('text');el(w.id).querySelector('[contenteditable]').focus()}),tb('bg','Background',dlgBg))}
 
 /* ---------- dialogs ---------- */
 function dlg(title,...body){const d=$('#dlg');d.style.width=title==='Sounds'?'min(1000px,96vw)':'';d.after($('#toast'),$('#stop'));d.replaceChildren(h('div',{class:'dh'},h('h2',{},title),tb('close','Close',()=>d.close(),{iconOnly:1})),h('div',{class:'db'},...body));d.append($('#toast'),$('#stop'));if(!d.open)d.showModal();return d}
@@ -485,12 +535,12 @@ function dlgSounds(){const set=(k,id,on)=>{const a=used(k).filter(x=>x!==id);S.u
           h('td',{},tb('bin','Remove from the list',()=>{stopSound();undoable(m.name+' removed.',()=>{S.lib=S.lib.filter(x=>x!==m);for(const k in S.use){S.use[k]=S.use[k].filter(x=>x!==m.id);if(!S.use[k].length)delete S.use[k]}});dlgSounds()},{iconOnly:1})))))),
     S.lib.length?null:h('p',{style:'margin:14px 0 0'},'Your list is empty. Upload several MP3 files at once, or drop them onto the page.'));d.scrollTop=y}
 function dlgCopy(w){dlg('Copy to another board',h('p',{},'Students and groups stay with their own class. Everything else is copied.'),S.classes.map(c=>h('div',{class:'rowf'},h('strong',{style:'min-width:130px'},c.name),c.boards.map((b,i)=>h('button',{class:'btn',onclick(){const n={...clone(w),id:uid()};if(b===B()){n.x+=40;n.y+=40}b.widgets.push(n);save();shut();render();toast(`Copied to ${c.name}, ${bname(b,i)}.`)}},bname(b,i))))))}
-const refs=()=>new Set([...S.imgs.map(m=>m.id),...S.lib.map(m=>m.id),...S.classes.flatMap(c=>c.boards).filter(b=>b.bg.startsWith('img:')).map(b=>b.bg.slice(4))]);
+const refs=()=>new Set([...S.imgs.map(m=>m.id),...S.classes.flatMap(c=>c.boards).flatMap(b=>b.widgets).map(w=>w.img).filter(Boolean),...S.lib.map(m=>m.id),...S.classes.flatMap(c=>c.boards).filter(b=>b.bg.startsWith('img:')).map(b=>b.bg.slice(4))]);
 function dlgBackup(){dlg('Backup',h('p',{},'Your classes, names, scores, images, and sounds are saved only in this browser on this computer. Save a backup file regularly, for example to Google Drive.'),h('p',{},'The file contains student names, so please do not upload it to GitHub.'),h('div',{class:'rowf'},h('button',{class:'btn p',onclick:exportBackup},'Save a backup file'),h('button',{class:'btn',onclick:importBackup},'Open a backup')))}
 async function exportBackup(){const blobs={};for(const id of refs()){const b=await get('blobs',id);if(b)blobs[id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
   const d=new Date(),n=`classroom-screen-backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'classroom-screen',state:S,blobs})],{type:'application/json'})),download:n});document.body.append(a);a.click();a.remove();toast('Backup file saved to your Downloads folder.')}
 async function importBackup(){const [f]=await pick('.json,application/json');if(!f)return;let d;try{d=JSON.parse(await f.text());if(d.app!=='classroom-screen'||!Array.isArray(d.state.classes))throw 0}catch(e){return toast('That is not a Classroom Screen backup file.')}
-  const go=async()=>{for(const [id,u] of Object.entries(d.blobs||{})){if(!/^data:/.test(u))continue;const b=await(await fetch(u)).blob();await put('blobs',id,b);mem[id]=URL.createObjectURL(b)}if($('#dlg').open)shut();undoable('Backup opened.',()=>{S=upgrade(d.state);sel=null})};
+  const go=async()=>{for(const [id,u] of Object.entries(d.blobs||{})){if(!/^data:/.test(u))continue;const b=await(await fetch(u)).blob();await put('blobs',id,b);mem[id]=URL.createObjectURL(b)}if($('#dlg').open)shut();undoable('Backup opened.',()=>{S=upgrade(d.state);S.room=null;sel=null})};
   if(!S.classes.length)return go();dlg('Open this backup?',h('p',{},`This replaces everything on screen now with ${f.name}.`),h('div',{class:'rowf'},h('button',{class:'btn p',onclick:go},'Replace with backup'),h('button',{class:'btn',onclick:shut},'Cancel')))}
 
 /* ---------- paste, drop, keys ---------- */
