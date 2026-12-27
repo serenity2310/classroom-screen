@@ -45,9 +45,18 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.6;st
 .w.sel>.frame{position:absolute;inset:-6px;border:3px solid var(--terra);border-radius:18px;pointer-events:none}
 .rz{position:absolute;right:-17px;bottom:-17px;width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid var(--terra);cursor:nwse-resize;display:none;touch-action:none;z-index:3}
 .w.sel:not(.locked) .rz{display:block}
+.rs{position:absolute;background:#fff;border:3px solid var(--terra);border-radius:12px;display:none;touch-action:none;z-index:3}
+.rs.e{right:-15px;top:50%;width:18px;height:54px;margin-top:-27px;cursor:ew-resize}
+.rs.s{bottom:-15px;left:50%;height:18px;width:54px;margin-left:-27px;cursor:ns-resize}
+.w.sel:not(.locked) .rs{display:block}
+.card.groups,.card.score{display:flex;flex-direction:column}
+.card.groups>.gg{flex:1;grid-auto-rows:1fr}
+.card.score{justify-content:space-between}
 .tools{position:absolute;left:0;bottom:calc(100% + 14px);display:none;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:5px;font-size:20px;align-items:center;white-space:nowrap;z-index:4}
 .tools.below{bottom:auto;top:calc(100% + 20px)}
 .tools.right{left:auto;right:0}
+.tools.side{bottom:auto;top:0;left:calc(100% + 28px);right:auto}
+.tools.side.right{left:auto;right:calc(100% + 28px)}
 .w.sel .tools{display:flex}
 .tools .tb{min-height:42px;font-size:18px;padding:4px 9px}
 .tools label{font-weight:700;font-size:18px;display:flex;align-items:center;gap:6px;padding:0 6px}
@@ -281,15 +290,22 @@ addEventListener('resize',fit);
 function add(type,x={}){const b=B();if(!b)return;const n=b.widgets.length;const first=!b.widgets.some(q=>q.type===type)&&{groups:[40,90],score:[720,90],timer:[720,540],text:[40,600],image:[1130,330]}[type];const w={id:uid(),type,x:first?first[0]:120+(n*70)%700,y:first?first[1]:110+(n*45)%300,...clone(DEF[type]),...x};delete w.base;b.widgets.push(w);sel=w.id;save();render();return w}
 const front=w=>{const a=B().widgets,i=a.indexOf(w);if(i<a.length-1){a.splice(i,1);a.push(w);a.forEach((x,k)=>{const e=el(x.id);if(e)e.style.zIndex=k+1});save()}};
 const el=id=>document.querySelector(`.w[data-id="${id}"]`);
-const fs=w=>w.type==='text'?w.fs:16*1.35*w.w/DEF[w.type].base;
+const fs=w=>w.type==='text'?w.fs:w.z||16*1.35*w.w/DEF[w.type].base;
+/* how many group boxes fit side by side at this width */
+const COL=9.9,colsFor=(w,n)=>{const c=Math.max(1,Math.min(n,Math.floor((w.w/fs(w)-.9)/COL)));return n===4&&c===3?2:c};
+function setCols(w,c){w.z=Math.max(w.z0||0,fs(w));delete w.z0;w.w=Math.ceil(w.z*(c*COL+1.1));delete w.h;save();render();fitBoard(w)}
+/* a tall layout is scaled down until the whole of it shows on the board */
+function fitBoard(w){const e=el(w.id);if(!e)return;for(let i=0;i<4;i++){const H=e.offsetHeight,k=Math.min(1,764/H,1590/w.w);if(k>=1)break;if(w.type==='groups')w.z0=w.z0||fs(w);w.z=fs(w)*k*.995;w.w=Math.max(110,Math.floor(w.w*k));if(w.h)w.h*=k;size(w,e)}keepIn(w,e.offsetHeight);e.style.left=w.x+'px';e.style.top=w.y+'px';place(w.id);save()}
+function size(w,e){e.style.width=w.w+'px';e.style.fontSize=fs(w)+'px';e.querySelector('.card').style.minHeight=w.h?w.h+'px':''}
 function select(id){if(sel===id)return;sel=id;document.querySelectorAll('.w').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));place(id)}
-function place(id){const e=el(id);if(!e)return;const w=B().widgets.find(x=>x.id===id),t=e.querySelector('.tools');t.classList.toggle('below',w.y<80);t.classList.toggle('right',w.x>1000)}
+function place(id){const e=el(id);if(!e)return;const w=B().widgets.find(x=>x.id===id),t=e.querySelector('.tools');const tall=w.y<80&&w.y+e.offsetHeight>700;t.classList.toggle('side',tall);t.classList.toggle('below',w.y<80&&!tall);t.classList.toggle('right',w.x>1000)}
 function render(){fit();top_();dock();paintBg();const st=$('#stage');st.replaceChildren();const b=B();
   if(!b){st.append(h('div',{id:'hello'},h('div',{},h('h1',{},'Classroom Screen'),h('p',{},'Add your classes to begin. Each class keeps its own students, groups, boards, and scores.'),h('button',{class:'btn p',onclick:dlgClasses},'Add classes'),' ',h('button',{class:'btn',onclick:importBackup},'Open a backup'))));return}
   b.widgets.forEach((w,i)=>{keepIn(w);st.append(build(w,i))});if(sel)place(sel)}
 function build(w,i){const e=h('div',{class:'w'+(w.id===sel?' sel':'')+(w.lock?' locked':''),style:`left:${w.x}px;top:${w.y}px;width:${w.w}px;font-size:${fs(w)}px;z-index:${i+1}`});
   e.dataset.id=w.id;const body=h('div',{class:'card '+(w.type==='image'?'img':w.type)});
   e.append(body,h('div',{class:'frame'}),tools(w),h('div',{class:'rz',title:'Drag to resize',onpointerdown:ev=>resize(ev,w,e)}));
+  if(w.type==='groups'||w.type==='score'){e.append(h('div',{class:'rs e',title:'Drag to change the width only',onpointerdown:ev=>resize(ev,w,e,'e')}),h('div',{class:'rs s',title:'Drag to change the height only',onpointerdown:ev=>resize(ev,w,e,'s')}));if(w.h)body.style.minHeight=w.h+'px'}
   VIEW[w.type](w,body);e.addEventListener('pointerdown',ev=>grab(ev,w,e));return e}
 function redraw(types){const a=document.activeElement;for(const w of B().widgets){if(types&&!types.includes(w.type))continue;const e=el(w.id);if(!e||(e.contains(a)&&a.matches('input[type=text],[contenteditable]')))continue;
   const c=e.querySelector('.card');c.replaceChildren();VIEW[w.type](w,c)}}
@@ -300,14 +316,20 @@ function grab(ev,w,e){select(w.id);if(ev.button||ev.target.closest('.tools,.rz,b
   const mv=m=>{w.x=ox+(m.clientX-sx)/scale;w.y=oy+(m.clientY-sy)/scale;keepIn(w,e.offsetHeight);e.style.left=w.x+'px';e.style.top=w.y+'px'};
   const up=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up);place(w.id);save()};
   e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
-function resize(ev,w,e){ev.stopPropagation();ev.preventDefault();const r=ev.currentTarget,sx=ev.clientX,ow=w.w;r.setPointerCapture(ev.pointerId);
-  const mv=m=>{w.w=Math.round(Math.max(110,Math.min(1590,ow+(m.clientX-sx)/scale)));e.style.width=w.w+'px';e.style.fontSize=fs(w)+'px'};
-  const up=()=>{r.removeEventListener('pointermove',mv);r.removeEventListener('pointerup',up);r.removeEventListener('pointercancel',up);save()};
+function resize(ev,w,e,side){ev.stopPropagation();ev.preventDefault();const r=ev.currentTarget,sx=ev.clientX,sy=ev.clientY,ow=w.w,oh=e.offsetHeight,oz=fs(w),hh=w.h;r.setPointerCapture(ev.pointerId);
+  const n=()=>C().groups.length;let cols=w.type==='groups'&&colsFor(w,n());
+  const mv=m=>{const dx=(m.clientX-sx)/scale,dy=(m.clientY-sy)/scale;
+    if(side==='e'){w.z=oz;w.w=Math.round(Math.max(oz*(COL+1.1),Math.min(1590-w.x,ow+dx)));if(cols){const c=colsFor(w,n());if(c!==cols){cols=c;const g=e.querySelector('.gg');if(g)g.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`}}}
+    else if(side==='s')w.h=Math.round(Math.max(60,Math.min(770-w.y,oh+dy)));
+    else{delete w.z0;w.w=Math.round(Math.max(110,Math.min(1590,ow+dx)));if(w.z)w.z=oz*w.w/ow;if(hh)w.h=hh*w.w/ow}
+    size(w,e)};
+  const up=()=>{r.removeEventListener('pointermove',mv);r.removeEventListener('pointerup',up);r.removeEventListener('pointercancel',up);
+    if(w.h){const c=e.querySelector('.card');c.style.minHeight='';if(c.offsetHeight>=w.h)delete w.h;size(w,e)}if(side)fitBoard(w);save()};
   r.addEventListener('pointermove',mv);r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up)}
 $('#area').addEventListener('pointerdown',e=>{if(!e.target.closest('.w'))select(null)});
 
 function tools(w){const t=h('div',{class:'tools'}),upd=()=>{save();redraw([w.type]);};
-  if(w.type==='groups')t.append(tb('edit','Students & groups',dlgGroups));
+  if(w.type==='groups')t.append(tb('edit','Students & groups',dlgGroups),h('select',{'aria-label':'Layout',title:'Arrange the groups',onchange(){if(this.value)setCols(w,Math.min(+this.value,Math.max(1,C().groups.length)))}},[['','Layout'],[1,'1 column'],[2,'2 columns'],[3,'3 columns'],[4,'4 columns']].filter(([v])=>!v||(v<=C().groups.length&&!(v===3&&C().groups.length===4))).map(([v,l])=>h('option',{value:v},l))));
   if(w.type==='score')t.append(
     h('label',{},'Target',h('input',{type:'number',min:1,max:999,value:w.target,onchange(){w.target=Math.max(1,+this.value||8);this.value=w.target;upd()}})),
     h('label',{},'Points',h('select',{onchange(){w.step=+this.value;save()}},[1,2,5,10].map(n=>h('option',{value:n,selected:n===w.step},'±'+n)))),
@@ -331,7 +353,7 @@ groups(w,c){const k=C();if(!allSt(k).length){c.append(h('div',{class:'empty'},'N
   const addRow=to=>{const key=w.id+to;if(adding!==key)return h('button',{class:'addst',onclick(){adding=key;force(w)}},'+ Add student');
     let over=false;const end=again=>{if(over)return;over=true;const v=i.value.trim();if(v)addStudent(v,to);adding=again&&v?key:null;force(w);if(v)redraw(['score','groups'])};
     const i=h('input',{type:'text',class:'newst',maxLength:40,placeholder:'Name, then Enter','aria-label':'New student name',onkeydown(e){if(e.key==='Enter')end(true);if(e.key==='Escape'){e.stopPropagation();i.value='';end()}},onblur:()=>setTimeout(()=>end(),0)});return i};
-  const n=k.groups.length;if(n)c.append(h('div',{class:'gg',style:`grid-template-columns:repeat(${n===1?1:n===3||n>4?3:2},minmax(0,1fr))`},k.groups.map(g=>h('div',{class:'g',style:'--c:'+g.color},
+  const n=k.groups.length;if(n)c.append(h('div',{class:'gg',style:`grid-template-columns:repeat(${colsFor(w,n)},minmax(0,1fr))`},k.groups.map(g=>h('div',{class:'g',style:'--c:'+g.color},
     h('header',{},h('input',{type:'text',value:g.name,maxLength:30,'aria-label':'Group name',title:'Click to rename',onfocus(){this.select()},onkeydown(e){if(e.key==='Enter')this.blur()},oninput(){g.name=this.value;save();redraw(['score'])},onchange(){k.hits=k.hits.filter(id=>!g.members.some(s=>s.id===id));save();paintHits()}}),
       h('button',{class:'pk',title:'Pick a student from this group','aria-label':'Pick a student from '+g.name,onclick:()=>pickFrom(g.id)},ic('dice'))),mem(g.members,g.id,true),addRow(g.id)))));
   c.append(h('div',{class:'pool'},h('h4',{},n?'Not in a group yet':'Students'),mem(k.pool,'pool'),addRow('pool')),
