@@ -20,18 +20,24 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid #E9A27F;outline-offset:2px}
 svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
 #bg{position:fixed;inset:0;background-size:cover;background-position:center}
-#area{position:fixed;left:0;right:0;top:56px;bottom:84px}
+#area{position:fixed;left:0;right:0;top:40px;bottom:44px}
 #stage{position:absolute;width:1600px;height:780px;transform-origin:0 0}
-.bar{position:fixed;left:10px;right:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;z-index:20}
-#top{top:8px;height:44px;padding:0 8px}
-#dock{bottom:8px;height:70px;padding:0 10px;justify-content:center;overflow-x:auto}
+.bar{position:fixed;left:6px;right:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;z-index:20}
+#top{top:4px;height:32px;padding:0 6px;border-radius:12px;gap:3px;font-size:13px}
+#dock{bottom:4px;height:36px;padding:0 6px;justify-content:center;border-radius:12px;gap:3px;font-size:13px;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 12px)}
 .sp{flex:1}
 .tb{border:0;background:none;border-radius:12px;min-height:34px;padding:4px 9px;display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
 .tb:hover{background:var(--peach)}
 .tb.on{background:var(--peach);color:var(--terra-d)}
-#dock .tb{flex-direction:column;gap:2px;font-size:13px;min-width:78px;height:58px;justify-content:center}
-#dock svg.i{width:27px;height:27px;color:var(--terra)}
-#classSel{border:1px solid var(--line);background:var(--cream);border-radius:12px;height:32px;padding:0 10px;font-weight:800;max-width:200px}
+.bar .tb{min-height:26px;padding:2px 8px;border-radius:8px;gap:5px;flex:none}
+.bar svg.i{width:17px;height:17px}
+#dock .tb{min-height:30px;padding:2px 11px}
+#dock svg.i{width:19px;height:19px;color:var(--terra)}
+.tabs{display:flex;gap:3px;min-width:44px;overflow-x:auto;scrollbar-width:none}
+@media (max-width:760px){#top .lb{display:none}}
+@media (max-width:640px){#dock .tb{padding:2px 7px}}
+@media (max-width:540px){#dock .lb{display:none}#dock .tb{padding:2px 12px}#classSel{max-width:120px!important}}
+#classSel{border:1px solid var(--line);background:var(--cream);border-radius:8px;height:24px;padding:0 6px;font-weight:800;max-width:170px;min-width:70px}
 .w{position:absolute;touch-action:none}
 .w.sel{z-index:999!important}
 .card{background:var(--paper);border-radius:.9em;box-shadow:0 .25em 1em rgba(70,45,30,.18);cursor:grab;user-select:none}
@@ -117,7 +123,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.6;st
 .text [contenteditable]{outline:0;user-select:text;cursor:text;min-height:1.4em;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
 .text [contenteditable]:empty:before{content:'Type here';color:#A8968A}
 /* dialogs */
-dialog{border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);padding:0;width:min(780px,94vw);max-height:88vh;box-shadow:0 20px 60px rgba(60,35,20,.35)}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);padding:0;width:min(780px,96vw);max-height:88vh;box-shadow:0 20px 60px rgba(60,35,20,.35)}
 dialog::backdrop{background:rgba(74,50,35,.4)}
 .dh{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
 .dh h2{margin:0;font-size:21px;flex:1}
@@ -152,16 +158,16 @@ dialog::backdrop{background:rgba(74,50,35,.4)}
 .sg td:last-child,.sg th:last-child{width:44px}
 .sg input[type=checkbox]{width:24px;height:24px;accent-color:var(--terra);cursor:pointer}
 .sg .nm{display:flex;align-items:center;gap:6px}
-.sg .nm input{flex:1;min-width:90px;border:1px solid transparent;border-radius:8px;padding:5px 8px;font-weight:700;background:none}
+.sg .nm input{flex:1;min-width:110px;text-overflow:ellipsis;border:1px solid transparent;border-radius:8px;padding:5px 8px;font-weight:700;background:none}
 .sg .nm input:hover,.sg .nm input:focus{border-color:var(--line);background:#fff}
 .sg .nm strong{padding-left:9px}
 .ply{border:1px solid #D9C9B9;background:#fff;border-radius:50%;width:36px;height:36px;padding:0;display:grid;place-items:center;flex:none;color:var(--terra)}
 .ply:hover{background:var(--peach)}
 .ply svg{width:18px;height:18px}
-#stop{position:fixed;right:22px;bottom:96px;z-index:72;display:none;box-shadow:var(--shadow)}
+#stop{position:fixed;right:16px;bottom:52px;z-index:72;display:none;box-shadow:var(--shadow)}
 #big{position:fixed;inset:0;z-index:60;background:rgba(60,42,30,.86);display:none;place-items:center;border:0;padding:0;width:100%;cursor:zoom-out}
 #big img{max-width:97vw;max-height:97vh;border-radius:8px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:9px 18px;font-weight:700;display:none;gap:14px;z-index:70;align-items:center}
+#toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:9px 18px;font-weight:700;display:none;gap:14px;z-index:70;align-items:center}
 #toast button{border:0;background:none;color:#FFD0A8;font-weight:800;text-decoration:underline}
 #win{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:var(--paper);border:5px solid var(--terra);border-radius:30px;padding:16px 44px;font-size:clamp(28px,5vw,58px);font-weight:800;display:none;z-index:50;text-align:center;box-shadow:var(--shadow);pointer-events:none}
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
@@ -201,7 +207,7 @@ play:'M8 5l11 7l-11 7z',bin:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',lock:'M7 11h10a
 copy:'M9 9h10v11H9zM15 9V4H5v11h4',zoom:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l4 4M11 8v6M8 11h6',plus:'M12 5v14M5 12h14',close:'M6 6l12 12M18 6L6 18',reset:'M5 12a7 7 0 1 0 2-5M5 4v4h4',swap:'M4 8h14l-3-3M20 16H6l3 3'};
 function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');
   const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P[n]);s.append(p);return s}
-const tb=(icon,label,fn,o={})=>h('button',{class:'tb'+(o.on?' on':''),title:o.title||label,'aria-label':o.title||label,onclick:fn},icon&&ic(icon),o.iconOnly?null:label);
+const tb=(icon,label,fn,o={})=>h('button',{class:'tb'+(o.on?' on':''),title:o.title||label,'aria-label':o.title||label,onclick:fn},icon&&ic(icon),o.iconOnly?null:icon?h('span',{class:'lb'},label):label);
 
 /* ---------- storage: everything stays in this browser ---------- */
 let db;const mem={};
@@ -280,7 +286,7 @@ function select(id){if(sel===id)return;sel=id;document.querySelectorAll('.w').fo
 function place(id){const e=el(id);if(!e)return;const w=B().widgets.find(x=>x.id===id),t=e.querySelector('.tools');t.classList.toggle('below',w.y<80);t.classList.toggle('right',w.x>1000)}
 function render(){fit();top_();dock();paintBg();const st=$('#stage');st.replaceChildren();const b=B();
   if(!b){st.append(h('div',{id:'hello'},h('div',{},h('h1',{},'Classroom Screen'),h('p',{},'Add your classes to begin. Each class keeps its own students, groups, boards, and scores.'),h('button',{class:'btn p',onclick:dlgClasses},'Add classes'),' ',h('button',{class:'btn',onclick:importBackup},'Open a backup'))));return}
-  b.widgets.forEach((w,i)=>st.append(build(w,i)));if(sel)place(sel)}
+  b.widgets.forEach((w,i)=>{keepIn(w);st.append(build(w,i))});if(sel)place(sel)}
 function build(w,i){const e=h('div',{class:'w'+(w.id===sel?' sel':'')+(w.lock?' locked':''),style:`left:${w.x}px;top:${w.y}px;width:${w.w}px;font-size:${fs(w)}px;z-index:${i+1}`});
   e.dataset.id=w.id;const body=h('div',{class:'card '+(w.type==='image'?'img':w.type)});
   e.append(body,h('div',{class:'frame'}),tools(w),h('div',{class:'rz',title:'Drag to resize',onpointerdown:ev=>resize(ev,w,e)}));
@@ -288,9 +294,10 @@ function build(w,i){const e=h('div',{class:'w'+(w.id===sel?' sel':'')+(w.lock?' 
 function redraw(types){const a=document.activeElement;for(const w of B().widgets){if(types&&!types.includes(w.type))continue;const e=el(w.id);if(!e||(e.contains(a)&&a.matches('input[type=text],[contenteditable]')))continue;
   const c=e.querySelector('.card');c.replaceChildren();VIEW[w.type](w,c)}}
 function retool(w){const e=el(w.id);e.querySelector('.tools').replaceWith(tools(w));place(w.id)}
+function keepIn(w,hh=0){w.x=Math.round(Math.max(0,Math.min(Math.max(0,1600-w.w),w.x)));w.y=Math.round(Math.max(0,Math.min(Math.max(0,780-Math.max(50,hh)),w.y)))}
 function grab(ev,w,e){select(w.id);if(ev.button||ev.target.closest('.tools,.rz,button,input,select,[contenteditable],.st'))return;front(w);if(w.lock)return;
   const sx=ev.clientX,sy=ev.clientY,ox=w.x,oy=w.y;e.setPointerCapture(ev.pointerId);
-  const mv=m=>{w.x=Math.round(Math.max(60-w.w,Math.min(1540,ox+(m.clientX-sx)/scale)));w.y=Math.round(Math.max(0,Math.min(730,oy+(m.clientY-sy)/scale)));e.style.left=w.x+'px';e.style.top=w.y+'px'};
+  const mv=m=>{w.x=ox+(m.clientX-sx)/scale;w.y=oy+(m.clientY-sy)/scale;keepIn(w,e.offsetHeight);e.style.left=w.x+'px';e.style.top=w.y+'px'};
   const up=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up);place(w.id);save()};
   e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
 function resize(ev,w,e){ev.stopPropagation();ev.preventDefault();const r=ev.currentTarget,sx=ev.clientX,ow=w.w;r.setPointerCapture(ev.pointerId);
@@ -379,14 +386,14 @@ function dragSt(ev,s){if(ev.target.closest('.x')||ev.button||spinning)return;ev.
 
 /* ---------- bars ---------- */
 function top_(){const c=C(),t=$('#top');t.replaceChildren();if(c){t.append(h('select',{id:'classSel','aria-label':'Class',onchange(){S.cls=this.value;S.board=0;sel=adding=null;save();render()}},S.classes.map(x=>h('option',{value:x.id,selected:x.id===S.cls},x.name))));
-    c.boards.forEach((b,i)=>t.append(tb(null,'Board '+(i+1),()=>{S.board=i;sel=null;save();render()},{on:i===S.board})));
+    const tabs=h('div',{class:'tabs'});t.append(tabs);c.boards.forEach((b,i)=>tabs.append(tb(null,'Board '+(i+1),()=>{S.board=i;sel=null;save();render()},{on:i===S.board})));
     t.append(tb('plus','Add a board',()=>{c.boards.push(newBoard(B().bg));S.board=c.boards.length-1;sel=null;save();render()},{iconOnly:1}));
     if(c.boards.length>1)t.append(tb('bin','Remove this board',()=>undoable('Board removed.',()=>{c.boards.splice(S.board,1);S.board=Math.max(0,S.board-1);sel=null}),{iconOnly:1}))}
   t.append(h('div',{class:'sp'}),tb('edit','Classes',dlgClasses),tb('sound','Sounds',dlgSounds),tb('backup','Backup',dlgBackup),tb('full','Full screen',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(),{iconOnly:1}))}
 function dock(){const d=$('#dock');d.replaceChildren();d.style.display=C()?'':'none';d.append(tb('groups','Groups',()=>add('groups')),tb('score','Scoreboard',()=>add('score')),tb('image','Images',dlgLib),tb('timer','Timer',()=>add('timer')),tb('text','Text',()=>{const w=add('text');el(w.id).querySelector('[contenteditable]').focus()}),tb('bg','Background',dlgBg))}
 
 /* ---------- dialogs ---------- */
-function dlg(title,...body){const d=$('#dlg');d.after($('#toast'),$('#stop'));d.replaceChildren(h('div',{class:'dh'},h('h2',{},title),tb('close','Close',()=>d.close(),{iconOnly:1})),h('div',{class:'db'},...body));d.append($('#toast'),$('#stop'));if(!d.open)d.showModal();return d}
+function dlg(title,...body){const d=$('#dlg');d.style.width=title==='Sounds'?'min(1000px,96vw)':'';d.after($('#toast'),$('#stop'));d.replaceChildren(h('div',{class:'dh'},h('h2',{},title),tb('close','Close',()=>d.close(),{iconOnly:1})),h('div',{class:'db'},...body));d.append($('#toast'),$('#stop'));if(!d.open)d.showModal();return d}
 const shut=()=>$('#dlg').close();
 $('#dlg').addEventListener('close',()=>$('#dlg').after($('#toast'),$('#stop')));
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')shut()});
@@ -418,7 +425,7 @@ function dlgSounds(){const set=(k,id,on)=>{const a=used(k).filter(x=>x!==id);S.u
     h('div',{class:'rowf',style:'margin-top:0'},h('button',{class:'btn p',async onclick(){if(await addSounds(await pick('audio/*,.mp3,.wav,.m4a,.ogg',true)))dlgSounds()}},'Upload sounds'),h('label',{style:'display:flex;align-items:center;gap:8px;font-weight:700'},'Volume',h('input',{type:'range',min:0,max:1,step:.05,value:S.vol,onchange(){S.vol=+this.value;save();builtIn('plus')}})),h('span',{style:'color:var(--soft)'},'On Zoom, tick ‘Share sound’.')),
     h('table',{class:'sg'},h('thead',{},h('tr',{},h('th',{},'Sound'),KINDS.map(([k,l])=>{const n=used(k).length;return h('th',{},h('small',{},n>1?'Surprise!':n?'':'No sound'),l)}),h('th'))),
       h('tbody',{},h('tr',{},h('td',{},h('strong',{style:'padding-left:51px'},'Built-in')),KINDS.map(([k,l])=>tick(k,l,'built','the built-in sound')),h('td')),
-        S.lib.map(m=>h('tr',{},h('td',{},h('div',{class:'nm'},h('button',{class:'ply',title:'Play','aria-label':'Play '+m.name,onclick:()=>playLib(m.id)},ic('play')),h('input',{type:'text',value:m.name,'aria-label':'Sound name',onchange(){m.name=this.value.trim()||m.name;save()}}))),KINDS.map(([k,l])=>tick(k,l,m.id,m.name)),
+        S.lib.map(m=>h('tr',{},h('td',{},h('div',{class:'nm'},h('button',{class:'ply',title:'Play','aria-label':'Play '+m.name,onclick:()=>playLib(m.id)},ic('play')),h('input',{type:'text',value:m.name,title:m.name,'aria-label':'Sound name',onchange(){m.name=this.value.trim()||m.name;save()}}))),KINDS.map(([k,l])=>tick(k,l,m.id,m.name)),
           h('td',{},tb('bin','Remove from the list',()=>{stopSound();undoable(m.name+' removed.',()=>{S.lib=S.lib.filter(x=>x!==m);for(const k in S.use){S.use[k]=S.use[k].filter(x=>x!==m.id);if(!S.use[k].length)delete S.use[k]}});dlgSounds()},{iconOnly:1})))))),
     S.lib.length?null:h('p',{style:'margin:14px 0 0'},'Your list is empty. Upload several MP3 files at once, or drop them onto the page.'));d.scrollTop=y}
 function dlgCopy(w){dlg('Copy to another board',h('p',{},'Students and groups stay with their own class. Everything else is copied.'),S.classes.map(c=>h('div',{class:'rowf'},h('strong',{style:'min-width:130px'},c.name),c.boards.map((b,i)=>h('button',{class:'btn',onclick(){const n={...clone(w),id:uid()};if(n.scores)n.scores={};if(b===B()){n.x+=40;n.y+=40}b.widgets.push(n);save();shut();render();toast(`Copied to ${c.name}, Board ${i+1}.`)}},'Board '+(i+1))))))}
