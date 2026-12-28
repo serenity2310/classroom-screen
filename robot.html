@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Robot Dance Party | Miss Christy's English Studio</title>
+<meta name="claude:search" content="A build-a-robot English game for primary and junior secondary students. Students read short instructions, draw a robot's head, body, arm and leg, and then make their robot dance by choosing action verbs. Includes a listen-and-dance quiz with spoken clues at three levels.">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:Nunito,"Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:700;color:#4A3B32;background:#FBF4EB radial-gradient(#E9DCCD 1.2px,transparent 1.3px) 0 0/22px 22px;font-size:16px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #E3D3C3;background:#fff;border-radius:16px;padding:8px 14px;touch-action:manipulation}
+button:hover{background:#FDF0E6}button:disabled{opacity:.45;cursor:default}
+button.main{background:#C4552A;border-color:#C4552A;color:#fff;font-weight:800}button.main:hover{background:#AE4720}
+:focus-visible{outline:3px solid #E9A27F;outline-offset:2px}
+.zh{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 14px 28px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header h1{font-size:22px;font-weight:900;margin:0;flex:1}
+header h1 span{color:#C4552A}
+#net{font-size:13px;color:#B0452A}
+.card{background:#FFFDFA;border:2px solid #EADFD3;border-radius:22px;padding:16px;box-shadow:0 4px 0 #EADFD3}
+.screen{display:none}.screen.on{display:block}
+/* join */
+#join .card{max-width:460px;margin:30px auto;text-align:center}
+#join h2{margin:6px 0 4px;font-size:26px;font-weight:900}
+#join p{margin:6px 0 14px;color:#7A675B}
+#join input{font:inherit;font-size:20px;width:100%;padding:10px 14px;border:2px solid #E3D3C3;border-radius:14px;text-align:center;margin-bottom:12px}
+.lv{display:flex;gap:8px;justify-content:center;margin:4px 0 16px;flex-wrap:wrap}
+.lv button.on{background:#FAE0CF;border-color:#C4552A}
+.big{font-size:20px;padding:12px 26px}
+.hero{font-size:56px;line-height:1}
+/* build */
+.steps{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.steps button{flex:1 1 0;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;font-size:14px}
+.steps button i{font-style:normal;font-size:22px}
+.steps button.on{background:#FAE0CF;border-color:#C4552A}
+.steps button.ok::after{content:'✓';color:#5B8A47;font-weight:900;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.pad{position:relative;width:100%;aspect-ratio:1;border-radius:20px;background:#fff;border:2px solid #EADFD3;overflow:hidden;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #E3D3C3}
+.sw.on{box-shadow:0 0 0 3px #C4552A}
+.sz{width:40px;height:40px;padding:0;display:grid;place-items:center}.sz b{display:block;border-radius:50%;background:#4A3B32}
+.sz.on,.er.on{background:#FAE0CF;border-color:#C4552A}
+.tools .sep{flex:1}
+h3{margin:0 0 8px;font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+h3 button{margin-left:auto;padding:4px 12px;font-size:15px}
+.tasks{list-style:none;margin:0 0 10px;padding:0}
+.tasks li{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:14px;margin-bottom:6px;background:#FBF4EB;cursor:pointer;line-height:1.35;font-size:17px}
+.tasks li::before{content:'';flex:0 0 22px;height:22px;border-radius:7px;border:2px solid #C9B6A4;background:#fff;margin-top:1px}
+.tasks li.ok{background:#EAF3E3;color:#5D6E52}.tasks li.ok::before{background:#7FA06A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#7FA06A}
+.hidden-text .tasks li span{filter:blur(6px);user-select:none}
+.tip{font-size:14px;color:#7A675B;margin:0 0 10px}
+details{margin-top:6px}summary{cursor:pointer;color:#C4552A;font-weight:800}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px;font-size:15px}
+.words div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #EADFD3;padding:3px 0}
+.nav{display:flex;gap:8px;margin-top:14px}.nav .main{flex:1}
+/* dance */
+.stagebox{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#FFF6EC,#FBE6D4);border:2px solid #EADFD3;height:min(52vh,430px)}
+.stagebox canvas{width:100%;height:100%;display:block}
+.floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,#F3D8C2 0 40px,#EFD0B7 40px 80px);opacity:.7;pointer-events:none}
+.banner{background:#4A3B32;color:#fff;border-radius:18px;padding:10px 18px;font-size:20px;font-weight:900;text-align:center;margin-top:10px;display:none;line-height:1.3}
+.banner small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.moves{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.moves button{display:flex;flex-direction:column;align-items:center;padding:8px 2px;font-size:17px;font-weight:800}
+.moves button i{font-style:normal;font-size:26px}
+.moves button.pick{background:#FAE0CF;border-color:#C4552A}
+.moves button.right{background:#DDEED3;border-color:#7FA06A}.moves button.wrong{background:#F9DADA;border-color:#D9706E}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.bar .sp{flex:1}
+.pill{background:#FAE0CF;border-radius:14px;padding:6px 12px}
+.quiz{margin-top:12px;text-align:center}
+.quiz .q{font-size:22px;font-weight:900;min-height:1.4em}
+.quiz .q.blur{filter:blur(8px);user-select:none}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#4A3B32;color:#fff;border-radius:18px;padding:9px 18px;display:none;z-index:9;text-align:center;max-width:90%}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.moves{grid-template-columns:repeat(5,1fr);gap:5px}.moves button{font-size:13px;padding:6px 0}.moves button i{font-size:22px}header h1{font-size:19px}.tasks li{font-size:16px}}
+@media (max-width:380px){.sw{width:30px;height:30px}.moves button{font-size:12px}}
+@media (max-width:330px){.moves{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🤖 Robot <span>Dance</span> Party</h1><span id="net"></span></header>
+
+<section class="screen on" id="join"><div class="card">
+  <div class="hero">🤖🎶</div>
+  <h2>Build a robot!</h2>
+  <p>Read the instructions, draw each part, then make your robot dance.</p>
+  <input id="name" maxlength="20" placeholder="Your English name" autocomplete="off">
+  <div id="lvbox"><p style="margin:0 0 6px">Choose your level:</p><div class="lv" id="lv"></div></div>
+  <button class="main big" id="go">Let's build! ▶</button>
+  <p id="jmsg" style="color:#B0452A;min-height:1.2em"></p>
+</div></section>
+
+<section class="screen" id="build">
+  <div class="steps" id="steps"></div>
+  <div class="grid">
+    <div>
+      <div class="pad"><canvas id="bg"></canvas><canvas id="cv" aria-label="Drawing board"></canvas></div>
+      <div class="tools" id="tools"></div>
+    </div>
+    <div class="card" id="side">
+      <h3 id="ptitle">Head</h3>
+      <p class="tip" id="ptip"></p>
+      <ul class="tasks" id="tasks"></ul>
+      <p class="tip">Tap each sentence when you have done it.</p>
+      <details><summary>Word box 生字</summary><div class="words" id="words"></div></details>
+      <div class="nav"><button id="back">◀ Back</button><button class="main" id="next">Next ▶</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="dance">
+  <div class="stagebox"><div class="floor"></div><canvas id="st"></canvas></div>
+  <div class="banner" id="banner" aria-live="polite"></div>
+  <div class="moves" id="moves"></div>
+  <div class="quiz" id="quiz" hidden><div class="q" id="qtext"></div><div class="bar" style="justify-content:center"><button id="qsay">🔊 Listen again</button><button id="qnext" class="main" hidden>Next ▶</button></div></div>
+  <div class="bar">
+    <button id="edit">✏️ Change my robot</button>
+    <button id="game">🎧 Listen &amp; dance game</button>
+    <span class="sp"></span>
+    <span class="pill" id="score" hidden></span>
+    <button id="music">🎵 Music: off</button>
+  </div>
+</section>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import * as C from './robot-core.js';
+const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), room = Q.get('r') || '';
+const KEY = 'robot-dance:' + (room || 'solo');
+let tt; const toast = m => { $('#toast').textContent = m; $('#toast').style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => $('#toast').style.display = 'none', 3200); };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} };
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); };
+
+let M = Object.assign({ name: '', level: 'j', seed: (Math.random() * 1e9) | 0, parts: {}, ticks: {}, step: 0 }, load());
+let NET = null, T = C.tasks(M.level, M.seed), state = {}, myAns = null, round = null;
+const ICON = { head: '🙂', body: '🔲', arm: '💪', leg: '🦿' }, TITLE = { head: 'Head', body: 'Body', arm: 'Arm', leg: 'Leg' };
+
+/* ---------- join ---------- */
+$('#name').value = M.name || '';
+for (const [k, v] of Object.entries(C.LEVELS)) { const b = document.createElement('button'); b.textContent = v; b.dataset.k = k; b.onclick = () => { M.level = k; markLv(); }; $('#lv').append(b); }
+const markLv = () => document.querySelectorAll('#lv button').forEach(b => b.classList.toggle('on', b.dataset.k === M.level));
+markLv();
+if (room) { $('#lvbox').hidden = true; $('#join p').textContent = 'Type your name to join your class. Then read the instructions and draw each part.'; }
+$('#name').addEventListener('keydown', e => e.key === 'Enter' && $('#go').click());
+$('#go').onclick = async () => {
+  const name = $('#name').value.trim().replace(/\s+/g, ' ');
+  if (room && !name) { $('#jmsg').textContent = 'Please type your name first.'; return; }
+  if (M.name !== name && room) { /* same device, new student: start fresh */ if (M.name && M.name !== name) M = { name, level: M.level, seed: (Math.random() * 1e9) | 0, parts: {}, ticks: {}, step: 0 }; }
+  M.name = name; $('#go').disabled = true; $('#jmsg').textContent = room ? 'Joining…' : '';
+  if (room) {
+    try {
+      const N = await import('./robot-net.js');
+      NET = await N.join(room, name, onNet);
+      if (M.level !== NET.level) { M.level = NET.level; }
+      if (NET.old && NET.old.parts && !Object.keys(M.parts).length) M.parts = NET.old.parts;
+      if (NET.old && NET.old.done) M.done = true;
+    } catch (e) {
+      console.warn(e); $('#go').disabled = false;
+      $('#jmsg').textContent = e.message === 'closed' ? 'This robot room is closed. Please ask your teacher for a new link.' : e.message === 'blocked' ? 'Please ask your teacher if you need to join again.' : 'Could not connect. Please check your internet and try again.'; return;
+    }
+  }
+  T = C.tasks(M.level, M.seed); keep(); $('#jmsg').textContent = '';
+  if (M.done) toDance(); else { show('build'); openStep(M.step || 0); }
+};
+
+/* ---------- build ---------- */
+const B = C.board($('#cv'), $('#bg'), packed => { M.parts[C.PARTS[M.step]] = packed; keep(); stepMarks(); });
+C.SIZES.forEach((w, i) => { const b = document.createElement('button'); b.className = 'sz' + (i === 1 ? ' on' : ''); b.title = ['Thin', 'Medium', 'Thick'][i] + ' pen'; b.setAttribute('aria-label', b.title); b.innerHTML = `<b style="width:${6 + i * 6}px;height:${6 + i * 6}px"></b>`; b.onclick = () => { B.size(i); document.querySelectorAll('.sz').forEach(x => x.classList.toggle('on', x === b)); }; $('#tools').append(b); });
+C.COLOURS.forEach(([n, hex], i) => { const b = document.createElement('button'); b.className = 'sw' + (i === 6 ? ' on' : ''); b.style.background = hex; b.title = n; b.setAttribute('aria-label', n); b.onclick = () => pickCol(b, i); $('#tools').append(b); });
+const er = document.createElement('button'); er.className = 'er'; er.textContent = '🧽'; er.title = 'Rubber'; er.setAttribute('aria-label', 'Rubber'); er.onclick = () => pickCol(er, C.ERASE); $('#tools').append(er);
+function pickCol(b, i) { B.colour(i); document.querySelectorAll('.sw,.er').forEach(x => x.classList.toggle('on', x === b)); }
+const sep = document.createElement('span'); sep.className = 'sep'; $('#tools').append(sep);
+const un = document.createElement('button'); un.textContent = '↩️ Undo'; un.onclick = () => B.undo(); $('#tools').append(un);
+const cl = document.createElement('button'); cl.textContent = '🗑️ Clear'; let clT; cl.onclick = () => { if (cl.dataset.sure) { B.clear(); delete cl.dataset.sure; cl.textContent = '🗑️ Clear'; return; } cl.dataset.sure = 1; cl.textContent = 'Tap again to clear'; clearTimeout(clT); clT = setTimeout(() => { delete cl.dataset.sure; cl.textContent = '🗑️ Clear'; }, 2500); }; $('#tools').append(cl);
+
+C.PARTS.forEach((k, i) => { const b = document.createElement('button'); b.innerHTML = `<i>${ICON[k]}</i>${i + 1}. ${TITLE[k]}`; b.onclick = () => openStep(i); $('#steps').append(b); });
+const stepMarks = () => [...$('#steps').children].forEach((b, i) => { b.classList.toggle('on', i === M.step); b.classList.toggle('ok', C.hasInk(M.parts[C.PARTS[i]])); });
+function openStep(i) {
+  M.step = i; keep(); const k = C.PARTS[i]; B.load(k, M.parts[k]); stepMarks();
+  $('#ptitle').innerHTML = `${ICON[k]} ${TITLE[k]}`;
+  if (C.canSpeak) { const s = document.createElement('button'); s.textContent = '🔊 Listen'; s.onclick = () => C.speak(T[k].join(' ')); $('#ptitle').append(s); }
+  $('#ptip').textContent = C.GUIDE[k].tip;
+  const tk = M.ticks[k] || []; $('#tasks').replaceChildren(...T[k].map((t, j) => { const li = document.createElement('li'); li.innerHTML = '<span></span>'; li.firstChild.textContent = t; li.classList.toggle('ok', !!tk[j]); li.tabIndex = 0; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', !!tk[j]);
+    li.onclick = () => { (M.ticks[k] = M.ticks[k] || [])[j] = !M.ticks[k][j]; li.classList.toggle('ok', M.ticks[k][j]); li.setAttribute('aria-checked', M.ticks[k][j]); keep(); }; li.onkeydown = e => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), li.click()); return li; }));
+  $('#words').replaceChildren(...C.WORDS[k].map(([en, zh]) => { const d = document.createElement('div'); d.innerHTML = '<span></span><span class="zh"></span>'; d.children[0].textContent = en; d.children[1].textContent = zh; return d; }));
+  $('#back').disabled = i === 0; $('#next').textContent = i === 3 ? 'Make it dance! 🎉' : 'Next ▶';
+}
+$('#back').onclick = () => openStep(Math.max(0, M.step - 1));
+$('#next').onclick = async () => {
+  const k = C.PARTS[M.step];
+  if (!C.hasInk(M.parts[k])) { toast(`Draw the ${k} first! ✏️`); return; }
+  if (M.step < 3) { openStep(M.step + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const miss = C.PARTS.find(p => !C.hasInk(M.parts[p])); if (miss) { openStep(C.PARTS.indexOf(miss)); toast(`Your robot still needs a ${miss}.`); return; }
+  M.done = true; keep();
+  if (NET) { try { await NET.save(M.parts, T); toast('Your robot is on the class stage! 🎉'); } catch (e) { toast('Could not send your robot. Please try again.'); M.done = false; return; } }
+  toDance();
+};
+
+/* ---------- dance ---------- */
+const ST = C.stage($('#st'), { names: false }); let me = null;
+C.MOVES.forEach(v => { const b = document.createElement('button'); b.dataset.v = v; b.innerHTML = `<i>${C.EMOJI[v]}</i>${v}`; b.onclick = () => tapMove(v, b); $('#moves').append(b); });
+function toDance() { show('dance'); me = { R: C.makeRobot(M.parts), seed: 1, name: M.name }; ST.set([me]); setTimeout(() => ST.dance(me, 'wave'), 400); $('#game').hidden = !!NET; renderRound(); }
+$('#edit').onclick = () => { M.done = false; keep(); show('build'); openStep(0); };
+const music = C.beat(); $('#music').onclick = () => { music.on ? music.stop() : music.start(); $('#music').textContent = '🎵 Music: ' + (music.on ? 'on' : 'off'); };
+
+/* in class: the teacher's round decides what the buttons do */
+let pickSeq = [];
+function tapMove(v, b) {
+  if (G) return gameTap(v, b);
+  if (round && round.mode === 'listen' && !round.reveal) {
+    if (myAns && myAns.r === round.id) return toast('You have answered. Wait for your teacher!');
+    const need = round.seq ? 2 : 1; pickSeq.push(v); b.classList.add('pick');
+    if (pickSeq.length < need) { ST.dance(me, v); return; }
+    myAns = { r: round.id, v: pickSeq.join('+') }; NET.answer(round.id, myAns.v).catch(() => toast('Could not send. Try again.')); ST.dance(me, pickSeq[0], pickSeq.slice(1)); pickSeq = []; renderRound(); return;
+  }
+  ST.dance(me, v);
+}
+function onNet(ev) {
+  if ('net' in ev) $('#net').textContent = ev.net ? '' : 'Reconnecting…';
+  if (ev.blocked) { show('join'); $('#go').disabled = true; $('#jmsg').textContent = 'Please ask your teacher if you need to join again.'; }
+  if ('score' in ev && NET) { $('#score').hidden = false; $('#score').textContent = '⭐ ' + ev.score; }
+  if ('state' in ev) {
+    if (!ev.state || ev.state.phase !== 'open') { show('join'); $('#go').disabled = true; $('#jmsg').textContent = 'The robot party is over. Well done! 🎉'; return; }
+    const old = round; state = ev.state; round = state.round || null;
+    if (round && (!old || old.id !== round.id)) { pickSeq = []; document.querySelectorAll('#moves button').forEach(b => b.classList.remove('pick', 'right', 'wrong')); if (round.mode === 'show' && me) ST.dance(me, round.seq ? round.seq[0] : round.v, round.seq ? round.seq.slice(1) : null); }
+    if (round && old && old.id === round.id && round.reveal && !old.reveal && me) { const ok = myAns && myAns.r === round.id && myAns.v === ans(round); ST.dance(me, ok ? (round.seq ? round.seq[0] : round.v) : 'oops', ok && round.seq ? round.seq.slice(1) : null); C.blip(ok); }
+    renderRound();
+  }
+}
+const ans = r => r.seq ? r.seq.join('+') : r.v;
+function renderRound() {
+  const bn = $('#banner'); if (!round || !document.querySelector('#dance.on')) { bn.style.display = 'none'; return; }
+  bn.style.display = 'block';
+  if (round.mode === 'show') { bn.innerHTML = 'Teacher says: <span></span>'; bn.lastChild.textContent = round.seq ? round.seq.join(', then ') + '!' : round.v + '!'; return; }
+  const done = myAns && myAns.r === round.id;
+  if (round.reveal) { const ok = done && myAns.v === ans(round); bn.innerHTML = (ok ? '✅ Well done! ' : done ? '❌ Not this time. ' : '⏰ ') + 'The answer: <span></span>'; bn.lastChild.textContent = ans(round).replace('+', ', then ');
+    document.querySelectorAll('#moves button').forEach(b => { const right = (round.seq || [round.v]).includes(b.dataset.v); b.classList.toggle('right', right); b.classList.toggle('wrong', !right && done && myAns.v.split('+').includes(b.dataset.v)); }); return; }
+  bn.innerHTML = done ? 'Answer sent! 👍 <small>Wait for your teacher.</small>' : (round.text ? '<span></span><small>Which move? Tap it!</small>' : `🎧 Listen to your teacher!<small>Which move? ${round.seq ? 'Tap TWO moves in order.' : 'Tap it!'}</small>`);
+  if (!done && round.text) bn.firstChild.textContent = round.clue;
+}
+
+/* ---------- solo: listen & dance game (10 rounds) ---------- */
+let G = null;
+$('#game').onclick = () => { G = { n: 0, ok: 0, picks: [] }; $('#quiz').hidden = false; $('#game').hidden = true; nextQ(); };
+function nextQ() {
+  document.querySelectorAll('#moves button').forEach(b => b.classList.remove('pick', 'right', 'wrong'));
+  if (G.n >= 10) { $('#qtext').textContent = `You got ${G.ok} out of 10! ${G.ok >= 8 ? '🏆' : G.ok >= 5 ? '🎉' : '💪'}`; $('#qsay').hidden = true; $('#qnext').hidden = false; $('#qnext').textContent = 'Play again'; G.over = true; return; }
+  const r = Math.random, v = C.MOVES[Math.floor(r() * 10)]; let w = C.MOVES[Math.floor(r() * 10)]; if (w === v) w = C.MOVES[(C.MOVES.indexOf(v) + 3) % 10];
+  G.seq = M.level === 's' && G.n >= 5 ? [v, w] : null; G.v = v; G.picks = []; G.done = false; G.n++;
+  G.clue = G.seq ? C.seqClue(v, w, M.level) : C.clue(v, M.level);
+  $('#qtext').textContent = `${G.n}. ${G.clue}`; $('#qsay').hidden = !C.canSpeak; $('#qnext').hidden = true; C.speak(G.clue);
+}
+function gameTap(v, b) {
+  if (G.done) return; G.picks.push(v); b.classList.add('pick'); const want = G.seq || [G.v];
+  if (G.picks.length < want.length) { ST.dance(me, v); return; }
+  G.done = true; const ok = G.picks.join() === want.join(); if (ok) G.ok++; C.blip(ok);
+  ST.dance(me, ok ? want[0] : 'oops', ok ? want.slice(1) : null);
+  document.querySelectorAll('#moves button').forEach(x => { x.classList.toggle('right', want.includes(x.dataset.v)); x.classList.toggle('wrong', !want.includes(x.dataset.v) && G.picks.includes(x.dataset.v)); });
+  $('#score').hidden = false; $('#score').textContent = `⭐ ${G.ok} / ${G.n}`; $('#qnext').hidden = false; $('#qnext').textContent = G.n >= 10 ? 'See my score' : 'Next ▶';
+}
+$('#qsay').onclick = () => G && C.speak(G.clue);
+$('#qnext').onclick = () => { if (G.over) { G = { n: 0, ok: 0, picks: [] }; $('#qsay').hidden = false; } nextQ(); };
+
+/* solo players skip the join screen next time */
+if (!room && M.name !== undefined && Object.keys(M.parts).length) { show(M.done ? 'dance' : 'build'); if (M.done) toDance(); else openStep(M.step || 0); }
+</script>
+</body>
+</html>
