@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Robot Dance Party: class stage</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:Nunito,"Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:700;color:#4A3B32;background:#FBF4EB;font-size:15px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #E3D3C3;background:#fff;border-radius:14px;padding:6px 12px}
+button:hover{background:#FDF0E6}button.on{background:#C4552A;border-color:#C4552A;color:#fff}button:disabled{opacity:.45;cursor:default}
+button.main{background:#C4552A;border-color:#C4552A;color:#fff;font-weight:800}
+:focus-visible{outline:3px solid #E9A27F;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 12px;background:#FFFDFA;border-bottom:1px solid #EADFD3}
+header b{font-size:18px;font-weight:900;margin-right:auto}header b span{color:#C4552A}
+#count{color:#7A675B}
+main{flex:1;position:relative;min-height:0;background:linear-gradient(#FFF6EC,#FBE6D4)}
+#st{position:absolute;inset:0;width:100%;height:100%}
+.floor{position:absolute;left:0;right:0;bottom:0;height:12%;background:repeating-linear-gradient(90deg,#F3D8C2 0 60px,#EFD0B7 60px 120px);opacity:.6;pointer-events:none}
+#banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#4A3B32;color:#fff;border-radius:20px;padding:10px 24px;font-size:28px;font-weight:900;text-align:center;width:max-content;max-width:min(900px,92%);line-height:1.3;display:none;z-index:2}
+#banner small{display:block;font-size:17px;font-weight:700;opacity:.85}
+.msg{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;text-align:center;color:#7A675B;font-size:20px;padding:20px}
+footer{background:#FFFDFA;border-top:1px solid #EADFD3;padding:8px 12px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lab{color:#7A675B;margin-right:2px}
+.mv{min-width:78px}.mv i{font-style:normal}
+.seg{display:inline-flex;border:2px solid #E3D3C3;border-radius:14px;overflow:hidden}.seg button{border:0;border-radius:0}
+.sp{flex:1}
+#peek{user-select:none}
+.ov{position:fixed;inset:0;background:rgba(58,44,37,.45);display:none;place-items:center;z-index:5;padding:16px}
+.box{background:#FFFDFA;border-radius:22px;padding:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.box h2{margin:0 0 8px;font-weight:900}
+.x{position:absolute;right:12px;top:12px}
+#join .box{text-align:center;max-width:520px}
+#link{font-size:15px;word-break:break-all;background:#FBF4EB;border-radius:12px;padding:8px;margin:10px 0}
+.qr{width:min(320px,70vw);height:auto;border-radius:14px}
+#start .box{max-width:480px;text-align:center}
+#start .lv{display:flex;gap:8px;justify-content:center;margin:14px 0}
+#rob .two{display:grid;grid-template-columns:260px 1fr;gap:16px}
+#rob canvas{width:260px;height:320px;background:linear-gradient(#FFF6EC,#FBE6D4);border-radius:16px}
+#rob h4{margin:8px 0 2px}#rob ul{margin:0;padding-left:20px;line-height:1.45}
+#rob li.ok{color:#5B8A47}
+@media (max-width:640px){#rob .two{grid-template-columns:1fr}#rob canvas{width:100%}}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#4A3B32;color:#fff;border-radius:18px;padding:8px 18px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header>
+  <b>🤖 Robot <span>Dance</span> Party</b>
+  <span id="count"></span>
+  <button id="bjoin">📱 Join link</button>
+  <button id="bnames"></button>
+  <button id="bmusic">🎵 Music: off</button>
+  <button id="bend">End party</button>
+</header>
+<main><div class="floor"></div><canvas id="st" aria-label="Class stage of dancing robots"></canvas><div id="banner"></div><div class="msg" id="msg">Connecting…</div></main>
+<footer>
+  <div class="row">
+    <span class="lab">Mode:</span>
+    <span class="seg"><button id="mshow" class="on">Show &amp; dance</button><button id="mlisten">Listen game</button></span>
+    <button id="btwo" title="Two moves in a row, e.g. 'First jump, then spin.'">Two steps: off</button>
+    <button id="btext" hidden title="Students also see the clue on their own screen">Clue on students' screens: off</button>
+    <span class="sp"></span>
+    <button id="party" title="A random move every few seconds">🎉 Dance party</button>
+  </div>
+  <div class="row" id="moves"></div>
+  <div class="row" id="lrow" hidden>
+    <button id="say">🔊 Read the clue</button>
+    <button id="peek" title="Hold to see the clue (only while you hold)">👁 Hold to peek</button>
+    <span id="ansd" class="lab"></span>
+    <span class="sp"></span>
+    <button id="reveal" class="main" disabled>Reveal answer</button>
+  </div>
+</footer>
+
+<div class="ov" id="start"><div class="box">
+  <h2>🤖 New robot party</h2>
+  <p>Choose the level for the drawing instructions and dance clues.</p>
+  <div class="lv" id="lv"></div>
+  <p id="smsg" style="color:#B0452A;min-height:1.2em"></p>
+</div></div>
+<div class="ov" id="join"><div class="box"><button class="x" data-close>✕</button>
+  <h2>Join the robot party!</h2><div id="qrbox"></div><div id="link"></div>
+  <button id="copy">Copy link</button>
+</div></div>
+<div class="ov" id="rob"><div class="box"><button class="x" data-close>✕</button>
+  <h2 id="rname"></h2><div class="two"><canvas id="rcv" width="520" height="640"></canvas><div id="rtasks"></div></div>
+  <p><button id="rkick">Remove this student</button></p>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import * as C from './robot-core.js';
+const $ = s => document.querySelector(s); let room = new URLSearchParams(location.search).get('r') || '', tt;
+const toast = m => { $('#toast').textContent = m; $('#toast').style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => $('#toast').style.display = 'none', 3000); };
+const ov = (id, on) => $('#' + id).style.display = on ? 'grid' : 'none';
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.ov').style.display = 'none');
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o && o.id !== 'start') o.style.display = 'none'; }));
+
+let N, D = null, mode = 'show', two = false, text = false, partyT = null, level = 'j';
+const ST = C.stage($('#st'), { names: true, top: 74 }), robots = new Map(), music = C.beat();
+
+C.MOVES.forEach(v => { const b = document.createElement('button'); b.className = 'mv'; b.innerHTML = `<i>${C.EMOJI[v]}</i> ${v}`; b.onclick = () => go(v); $('#moves').append(b); });
+const rnd = () => { const r = C.MOVES[Math.floor(Math.random() * 10)]; return r; };
+const r2 = () => { const a = rnd(); let b = rnd(); if (b === a) b = C.MOVES[(C.MOVES.indexOf(a) + 4) % 10]; return [a, b]; };
+const rnd1 = document.createElement('button'); rnd1.textContent = '🎲 Random'; rnd1.onclick = () => go(null); $('#moves').append(rnd1);
+
+/* ---------- start ---------- */
+try {
+  N = await import('./robot-net.js');
+  if (!room) {
+    for (const [k, v] of Object.entries(C.LEVELS)) { const b = document.createElement('button'); b.className = 'main'; b.textContent = v; b.style.fontSize = '18px'; b.onclick = async () => { b.disabled = true; $('#smsg').textContent = 'Opening…'; try { room = await N.create(k); history.replaceState(null, '', '?r=' + room); ov('start', false); begin(true); } catch (e) { console.warn(e); $('#smsg').textContent = 'Could not open a room. Please check your internet.'; b.disabled = false; } }; $('#lv').append(b); }
+    $('#msg').textContent = ''; ov('start', true);
+  } else begin(false);
+} catch (e) { console.warn(e); $('#msg').textContent = 'Could not connect. Please check your internet and refresh.'; }
+
+async function begin(fresh) {
+  await N.watch(room, onData, () => { $('#msg').textContent = 'The connection was refused. Please refresh.'; });
+  if (fresh) openJoin();
+}
+async function openJoin() {
+  const url = N.joinUrl(room); $('#link').textContent = url; ov('join', true);
+  if (!$('#qrbox').firstChild) try { $('#qrbox').append(await qr(url, 320)); } catch (e) {}
+}
+$('#bjoin').onclick = openJoin;
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(N.joinUrl(room)); toast('Link copied ✓'); } catch (e) { toast('Please copy the link by hand.'); } };
+async function qr(text, px) {
+  if (!window.qrcode) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'qrcode.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const q = window.qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), c = document.createElement('canvas'), k = Math.max(3, Math.ceil(px / (n + 8))); c.width = c.height = k * (n + 8); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.width); g.fillStyle = '#3A2C25';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + 4) * k, (y + 4) * k, k, k); c.className = 'qr'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'QR code to join'); return c;
+}
+
+/* ---------- live data ---------- */
+function onData(d) {
+  if (!d) { ST.set([]); $('#msg').textContent = 'This robot party has ended. You can close this window.'; document.querySelectorAll('header button, footer button').forEach(b => b.disabled = true); stopParty(); return; }
+  const first = !D; D = d; level = d.meta.level || 'j';
+  const ready = d.players.filter(p => p.done && p.parts);
+  $('#count').textContent = `Level ${C.LEVELS[level]} · ${d.players.length} joined · ${ready.length} robot${ready.length === 1 ? '' : 's'} ready`;
+  $('#msg').textContent = d.players.length ? (ready.length ? '' : 'Students are building their robots…') : 'Waiting for students to join…';
+  const names = d.state.names !== false; $('#bnames').textContent = names ? 'Names: on' : 'Names: off'; $('#bnames').classList.toggle('on', names); ST.names(names);
+  const items = ready.map((p, i) => { const sig = JSON.stringify(p.parts).length + ':' + JSON.stringify(p.parts).slice(-30); let r = robots.get(p.id);
+    if (!r || r.sig !== sig) { const nr = { R: C.makeRobot(p.parts), seed: i * 1.7, sig, act: r && r.act, queue: r && r.queue }; robots.set(p.id, nr); r = nr; }
+    r.id = p.id; r.name = p.name; r.p = p; r.mark = markOf(p); return r; });
+  ST.set(items);
+  const R = d.state.round; if (R && R.mode === 'listen') { const n = ready.filter(p => p.ans && p.ans.r === R.id).length; $('#ansd').textContent = R.reveal ? '' : `${n} / ${ready.length} answered`; }
+  if (first && R) { mode = R.mode; paintMode(); }
+  banner();
+}
+const ansOf = r => r.seq ? r.seq.join('+') : r.v;
+function markOf(p) { const R = D.state.round, sc = D.scores[p.id] || 0, star = sc ? ` ⭐${sc}` : ''; if (!R || R.mode !== 'listen') return star; const a = p.ans && p.ans.r === R.id;
+  if (!R.reveal) return (a ? ' 💬' : '') + star; return (!a ? ' ⏰' : p.ans.v === ansOf(R) ? ' ✅' : ' ❌') + star; }
+function banner() {
+  const R = D && D.state.round, b = $('#banner'); if (!R) { b.style.display = 'none'; return; } b.style.display = 'block';
+  if (R.mode === 'show') { b.innerHTML = '<span></span>'; b.firstChild.textContent = (R.seq ? R.seq.join(', then ') : R.v) + '!'; return; }
+  if (R.reveal) { b.innerHTML = 'Answer: <span></span>'; b.lastChild.textContent = ansOf(R).replace('+', ', then '); return; }
+  b.innerHTML = R.text ? '<span></span><small>Which move? Tap it on your device!</small>' : `🎧 Listen!<small>Which move? ${R.seq ? 'Tap TWO moves in order.' : 'Tap it on your device!'}</small>`; if (R.text) b.firstChild.textContent = R.clue;
+}
+
+/* ---------- moves ---------- */
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+async function go(v) {
+  if (!D) return; const seq = two ? (v ? [v, rnd()] : r2()) : null; if (seq && seq[1] === seq[0]) seq[1] = C.MOVES[(C.MOVES.indexOf(seq[0]) + 4) % 10];
+  const mv = seq ? seq[0] : v || rnd();
+  if (mode === 'show') { const R = { id: newId(), mode: 'show', v: mv, seq: seq || null }; ST.all(mv, seq ? seq.slice(1) : null); await N.setState(room, { round: R }); return; }
+  if (partyT) stopParty();
+  const clue = seq ? C.seqClue(seq[0], seq[1], level) : C.clue(mv, level);
+  await N.setState(room, { round: { id: newId(), mode: 'listen', v: mv, seq: seq || null, clue, text, reveal: false } });
+  $('#reveal').disabled = false; C.speak(clue);
+}
+$('#reveal').onclick = async () => {
+  const R = D.state.round; if (!R || R.mode !== 'listen' || R.reveal) return; $('#reveal').disabled = true;
+  const want = ansOf(R), add = {};
+  for (const r of ST.items) { const ok = r.p.ans && r.p.ans.r === R.id && r.p.ans.v === want; if (ok) add[r.id] = (D.scores[r.id] || 0) + 1; ST.dance(r, ok ? (R.seq ? R.seq[0] : R.v) : 'oops', ok && R.seq ? R.seq.slice(1) : null); }
+  C.blip(true);
+  if (Object.keys(add).length) await N.setScores(room, add);
+  await N.setState(room, { round: { ...R, reveal: true } });
+};
+$('#say').onclick = () => { const R = D && D.state.round; if (R && R.clue) C.speak(R.clue); };
+const peek = on => { const R = D && D.state.round; if (!R || R.mode !== 'listen') return; $('#peek').textContent = on ? `👁 ${ansOf(R).replace('+', ' → ')} · "${R.clue}"` : '👁 Hold to peek'; };
+$('#peek').addEventListener('pointerdown', () => peek(true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => $('#peek').addEventListener(e, () => peek(false)));
+
+function paintMode() {
+  $('#mshow').classList.toggle('on', mode === 'show'); $('#mlisten').classList.toggle('on', mode === 'listen');
+  $('#lrow').hidden = mode !== 'listen'; $('#btext').hidden = mode !== 'listen'; $('#party').hidden = mode !== 'show';
+}
+$('#mshow').onclick = async () => { mode = 'show'; paintMode(); await N.setState(room, { round: null }); };
+$('#mlisten').onclick = async () => { mode = 'listen'; stopParty(); paintMode(); await N.setState(room, { round: null }); $('#ansd').textContent = 'Choose a move (or 🎲 Random). Students hear or read the clue and answer on their devices.'; };
+$('#btwo').onclick = () => { two = !two; $('#btwo').textContent = 'Two steps: ' + (two ? 'on' : 'off'); $('#btwo').classList.toggle('on', two); };
+$('#btext').onclick = () => { text = !text; $('#btext').textContent = "Clue on students' screens: " + (text ? 'on' : 'off'); $('#btext').classList.toggle('on', text); };
+$('#bnames').onclick = () => N.setState(room, { names: D.state.names === false });
+$('#bmusic').onclick = () => { music.on ? music.stop() : music.start(); $('#bmusic').textContent = '🎵 Music: ' + (music.on ? 'on' : 'off'); $('#bmusic').classList.toggle('on', music.on); };
+function stopParty() { clearInterval(partyT); partyT = null; $('#party').classList.remove('on'); $('#party').textContent = '🎉 Dance party'; }
+$('#party').onclick = () => { if (partyT) return stopParty(); $('#party').classList.add('on'); $('#party').textContent = '⏹ Stop party'; if (!music.on) $('#bmusic').click(); go(null); partyT = setInterval(() => go(null), C.DUR * 1000 + 300); };
+$('#bend').onclick = async () => { if (!confirm('End the robot party? All the robots in this room will be deleted.')) return; stopParty(); music.stop(); await N.close(room); };
+
+/* ---------- one robot up close ---------- */
+let rShow = null, rRaf;
+$('#st').addEventListener('click', e => { const b = $('#st').getBoundingClientRect(), r = ST.hit(e.clientX - b.left, e.clientY - b.top); if (r) openRobot(r); });
+function openRobot(r) {
+  rShow = r; $('#rname').textContent = r.name; const T = r.p.tasks || {};
+  $('#rtasks').replaceChildren(...C.PARTS.map(k => { const d = document.createElement('div'), h = document.createElement('h4'), ul = document.createElement('ul'); h.textContent = k[0].toUpperCase() + k.slice(1); (T[k] || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); }); d.append(h, ul); return d; }));
+  ov('rob', true); const g = $('#rcv').getContext('2d'), t0 = performance.now(); let act = { v: 'wave', t0: 0 };
+  cancelAnimationFrame(rRaf); const f = () => { const t = (performance.now() - t0) / 1000; if (t - act.t0 > C.DUR + .8) act = { v: C.MOVES[Math.floor(t / 3.2) % 10], t0: t }; g.clearRect(0, 0, 520, 640); C.drawRobot(g, r.R, C.pose(t, 0, act), 260, 610, 560); if ($('#rob').style.display === 'grid') rRaf = requestAnimationFrame(f); }; f();
+}
+$('#rkick').onclick = async () => { if (!rShow || !confirm(`Remove ${rShow.name}? Their robot is deleted and they cannot join again.`)) return; await N.kick(room, rShow.id); ov('rob', false); };
+</script>
+</body>
+</html>
