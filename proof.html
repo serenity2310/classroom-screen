@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Error Detectives | Miss Christy's English Studio</title>
+<meta name="claude:search" content="A proofreading game for primary and junior secondary students. Students find the one mistake in each numbered line of a passage, type the correction, and say how sure they are before submitting. Points reward careful checking over guessing.">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--navy:#22345C;--blue:#DCE8F7;--cream:#FFF6D8;--ink:#23304A;--line:#D5DEEA;--ok:#3E8E5A;--okb:#E2F2E6;--bad:#C2524E;--badb:#FBE3E1;--gold:#F2B33D}
+html,body{margin:0}
+body{font-family:Nunito,"Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:700;color:var(--ink);background:#F4F7FB radial-gradient(#DDE5F0 1.2px,transparent 1.3px) 0 0/22px 22px;font-size:17px;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;touch-action:manipulation}
+button:hover{background:#F2F6FC}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}button.main:hover{background:#18264A}
+:focus-visible{outline:3px solid #8FB2E3;outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+header{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:18px;padding:10px 16px;margin-bottom:12px}
+header h1{font-size:20px;font-weight:900;margin:0;flex:1}
+header .pill{background:var(--gold);color:var(--navy);border-radius:12px;padding:4px 12px;font-weight:900}
+#net{font-size:13px;color:#FFD8D5}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.screen{display:none}.screen.on{display:block}
+#join .card,#wait .card,#end .card{max-width:480px;margin:24px auto;text-align:center}
+.hero{font-size:54px;line-height:1}
+h2{margin:8px 0 6px;font-size:25px;font-weight:900}
+.sub{color:#5A6782;margin:6px 0 14px}
+input[type=text]{font:inherit;font-size:19px;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}
+.opts button.on{background:var(--blue);border-color:var(--navy)}
+.rules{text-align:left;background:var(--cream);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:15px;line-height:1.5}
+.rules b{color:var(--navy)}
+/* passage */
+#title{font-size:21px;font-weight:900;margin:2px 4px 4px}
+#hint{color:#5A6782;font-size:15px;margin:0 4px 10px}
+.ln{display:grid;grid-template-columns:30px minmax(0,1fr) 92px;gap:8px;align-items:start;padding:8px 6px;border-radius:14px;margin-bottom:2px}
+.ln .no{font-weight:900;color:#7C8AA5;text-align:right;padding-top:6px}
+.ln .tx{line-height:2.1}
+.ln.dim{opacity:.4}
+.ln.cur{background:#FFFBEA;box-shadow:inset 0 0 0 2px var(--gold)}
+.ln.ok{background:var(--okb)}.ln.bad{background:var(--badb)}
+.w{display:inline;border:0;background:none;padding:3px 3px;margin:0 1px;border-radius:7px;font-weight:700;font-size:17px;cursor:pointer}
+.w:hover{background:var(--blue)}
+.w.sel{background:var(--navy);color:#fff}
+.w.no-tap{cursor:default}.w.no-tap:hover{background:none}
+.w.mark-bad{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.ins{color:var(--ok);font-weight:900}
+.st{font-size:14px;text-align:center;padding-top:6px;line-height:1.25}
+.st b{display:block;font-size:17px}
+.st.ok b{color:var(--ok)}.st.bad b{color:var(--bad)}
+/* action panel */
+.panel{grid-column:1/-1;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:12px;margin:4px 0 6px}
+.panel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.panel .seg button{padding:6px 10px;font-size:15px}
+.panel .seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel input{max-width:230px;text-align:left;font-size:18px;padding:7px 12px}
+.panel .q{font-size:15px;color:#5A6782;margin:4px 0}
+.sure button{min-width:74px;font-weight:900}
+.sure button.on{background:var(--gold);border-color:#C98F1F}
+.key{font-size:14px;color:var(--ok);grid-column:2/-1;margin-top:-2px}
+.none-btn{font-size:14px;padding:5px 10px}
+/* end */
+.big{font-size:44px;font-weight:900;color:var(--navy)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:9px 18px;display:none;z-index:9;text-align:center;max-width:90%}
+@media (max-width:600px){body{font-size:16px}.ln{grid-template-columns:22px minmax(0,1fr) 62px;gap:5px;padding:7px 3px}.w{font-size:16px;padding:3px 2px}.st{font-size:12px}.st b{font-size:15px}header h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🔍 Error Detectives</h1><span id="net"></span><span class="pill" id="score" hidden>0</span></header>
+
+<section class="screen on" id="join"><div class="card">
+  <div class="hero">🕵️</div>
+  <h2>Find the mistakes!</h2>
+  <p class="sub" id="jsub">Each numbered line has one mistake.</p>
+  <input type="text" id="name" maxlength="20" placeholder="Your English name" autocomplete="off">
+  <div id="gbox" hidden><p class="sub" style="margin-bottom:4px">Choose your group:</p><div class="opts" id="groups"></div></div>
+  <div id="sbox" hidden><p class="sub" style="margin-bottom:4px">Choose a passage:</p><div class="opts" id="sets"></div></div>
+  <div class="rules">
+    <b>How to play</b><br>
+    1. Tap the wrong word. A word missing? Tap the word next to the gap.<br>
+    2. Choose <b>Change</b>, <b>Add</b> or <b>Delete</b> and type the correct word.<br>
+    3. Say how sure you are. Sure and right: more points! Sure but wrong: you lose points.<br>
+    You get <b>one chance</b> for each line, so read the whole sentence first!
+  </div>
+  <button class="main" id="go" style="font-size:19px;padding:11px 26px">Start ▶</button>
+  <p id="jmsg" style="color:var(--bad);min-height:1.2em"></p>
+</div></section>
+
+<section class="screen" id="wait"><div class="card">
+  <div class="hero">⏳</div><h2>Get ready, detective!</h2><p class="sub">Your teacher will start the game soon.</p>
+</div></section>
+
+<section class="screen" id="play">
+  <div id="title"></div>
+  <p id="hint"></p>
+  <div id="passage"></div>
+</section>
+
+<section class="screen" id="end"><div class="card">
+  <div class="hero">🏅</div><h2>Case closed!</h2>
+  <div class="big" id="final"></div>
+  <p class="sub" id="fsub"></p>
+  <button id="review">See the passage again</button>
+  <button class="main" id="again" hidden>Play another</button>
+</div></section>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import * as P from './proof-core.js';
+const $ = s => document.querySelector(s), room = new URLSearchParams(location.search).get('r') || '';
+let tt; const toast = m => { $('#toast').textContent = m; $('#toast').style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => $('#toast').style.display = 'none', 3000); };
+const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+const KEY = 'error-detectives:' + (room || 'solo');
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} };
+
+let M = Object.assign({ name: '', set: P.SETS[0].id, ans: {} }, load());
+let NET = null, meta = null, S = null, state = {}, open = null, group = 0, reviewing = false;
+const pace = () => meta ? meta.pace : 'student';
+$('#name').value = M.name || '';
+$('#name').addEventListener('keydown', e => e.key === 'Enter' && $('#go').click());
+
+/* ---------- join ---------- */
+if (!room) {
+  $('#sbox').hidden = false; $('#jsub').textContent = 'Practice on your own. Each numbered line has one mistake.';
+  for (const s of P.SETS) { const b = document.createElement('button'); b.textContent = P.parse(s.text).title; b.dataset.id = s.id; b.onclick = () => { M.set = s.id; mark(); }; $('#sets').append(b); }
+  const mark = () => [...$('#sets').children].forEach(b => b.classList.toggle('on', b.dataset.id === M.set)); mark();
+}
+async function groupPicker(N) {
+  const n = +meta.groups || 0; if (meta.score !== 'group' || n < 2) return;
+  const taken = await N.groupsTaken(room).catch(() => ({}));
+  $('#gbox').hidden = false; $('#groups').replaceChildren(...Array.from({ length: n }, (_, i) => { const b = document.createElement('button'); b.textContent = `Group ${'ABCDEF'[i]}` + (taken[i + 1] ? ` (${taken[i + 1]})` : ''); b.onclick = () => { group = i + 1; [...$('#groups').children].forEach(x => x.classList.toggle('on', x === b)); }; return b; }));
+}
+$('#go').onclick = async () => {
+  const name = $('#name').value.trim().replace(/\s+/g, ' ');
+  if (room && !name) { $('#jmsg').textContent = 'Please type your name first.'; return; }
+  if (room) {
+    const N = await import('./proof-net.js');
+    if (!meta) {
+      // first press: read the room's settings, then ask for a group if needed
+      $('#go').disabled = true; $('#jmsg').textContent = 'Connecting…';
+      try { await N.me(); } catch (e) {}
+      try {
+        const r = await N.join(room, name, 0, onNet); NET = r; meta = r.meta;
+        if (r.old && r.old.ans) M.ans = r.old.ans; if (r.old && r.old.group) group = r.old.group;
+      } catch (e) { console.warn(e); $('#go').disabled = false; $('#jmsg').textContent = e.message === 'closed' ? 'This game is closed. Please ask your teacher for a new link.' : e.message === 'blocked' ? 'Please ask your teacher if you need to join again.' : 'Could not connect. Please check your internet and try again.'; return; }
+      $('#go').disabled = false; $('#jmsg').textContent = '';
+      if (meta.score === 'group' && +meta.groups > 1 && !group) { await groupPicker(N); $('#go').textContent = 'Join my group ▶'; toast('Now choose your group.'); return; }
+    }
+    if (meta.score === 'group' && +meta.groups > 1 && !group) { $('#jmsg').textContent = 'Please choose your group.'; return; }
+    if (group) await N.join(room, name, group, onNet).then(r => NET = r).catch(() => {});
+    if (M.name && M.name !== name) M.ans = {};
+    M.name = name; keep(); S = P.parse(meta.text); begin();
+  } else {
+    if (M.name !== name || M.setDone !== M.set) { M.ans = {}; M.setDone = M.set; }
+    M.name = name; keep(); S = P.parse(P.SETS.find(s => s.id === M.set).text); meta = null; begin();
+  }
+};
+function begin() {
+  $('#title').textContent = S.title;
+  $('#hint').textContent = (pace() === 'teacher' ? 'Answer the highlighted line. ' : '') + 'Tap the wrong word in each line.' + (S.none ? ' Some lines may have no mistake.' : '');
+  $('#score').hidden = false; route();
+}
+function route() {
+  if (room && state.phase && state.phase !== 'open') { finish(); return; }
+  if (room && !state.started) { show('wait'); return; }
+  show('play'); draw();
+  if (!reviewing && Object.keys(M.ans).length >= S.lines.length && pace() === 'student') setTimeout(finish, 1400);
+}
+
+/* ---------- live room ---------- */
+function onNet(ev) {
+  if ('net' in ev) $('#net').textContent = ev.net ? '' : 'Reconnecting…';
+  if (ev.blocked) { show('join'); $('#go').disabled = true; $('#jmsg').textContent = 'Please ask your teacher if you need to join again.'; }
+  if ('state' in ev) { const old = state; state = ev.state || { phase: 'ended' };
+    if (!S) return;
+    if (state.phase !== 'open') { finish(); return; }
+    if (old.current !== state.current) open = null;
+    const newly = Object.keys(state.shown || {}).filter(k => !(old.shown || {})[k]); newly.forEach(k => { const a = M.ans[k]; if (a) P.blip(P.isRight(S.lines[+k], a)); });
+    route(); }
+}
+
+/* ---------- the passage ---------- */
+const canAnswer = i => !M.ans[i] && (pace() === 'student' || (state.current === i && !(state.shown || {})[i]));
+const showResult = i => !!M.ans[i] && (pace() === 'student' || !!(state.shown || {})[i]) || (pace() === 'teacher' && (state.shown || {})[i]);
+function draw() {
+  const box = $('#passage'); box.replaceChildren();
+  S.lines.forEach((L, i) => {
+    const row = document.createElement('div'); row.className = 'ln'; const a = M.ans[i], res = showResult(i), ok = a && P.isRight(L, a);
+    if (pace() === 'teacher') { if (state.current === i) row.classList.add('cur'); else if (!res && !a) row.classList.add('dim'); }
+    if (res && a) row.classList.add(ok ? 'ok' : 'bad');
+    const no = document.createElement('div'); no.className = 'no'; no.textContent = i + 1;
+    const tx = document.createElement('div'); tx.className = 'tx';
+    L.toks.forEach((w, j) => {
+      if (a && a.k === 'a' && a.g === j) { const s = document.createElement('span'); s.className = 'ins'; s.textContent = '^' + a.w + ' '; tx.append(s); }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'w'; b.textContent = w;
+      if (a && (a.k === 'c' || a.k === 'd') && a.i === j) { b.classList.add('mark-bad'); }
+      if (canAnswer(i)) b.onclick = () => { open = { i, j, k: 'c', w: '', c: 0 }; draw(); setTimeout(() => { const x = $('.panel input'); x && x.focus(); }, 30); };
+      else b.classList.add('no-tap');
+      if (open && open.i === i && open.j === j) b.classList.add('sel');
+      tx.append(b);
+      if (a && a.k === 'c' && a.i === j) { const s = document.createElement('span'); s.className = 'ins'; s.textContent = ' ' + a.w; tx.append(s); }
+    });
+    if (a && a.k === 'a' && a.g === L.toks.length) { const s = document.createElement('span'); s.className = 'ins'; s.textContent = ' ^' + a.w; tx.append(s); }
+    const st = document.createElement('div'); st.className = 'st';
+    if (res && a) { const pt = P.points(ok, a.c); st.classList.add(ok ? 'ok' : 'bad'); st.innerHTML = `<b>${ok ? '✓' : '✗'} ${pt > 0 ? '+' : ''}${pt}</b>${a.c}% sure`; }
+    else if (res && !a) { st.classList.add('bad'); st.innerHTML = '<b>—</b>no answer'; }
+    else if (a) st.innerHTML = '<b>📨</b>sent';
+    else if (canAnswer(i) && S.none) { const nb = document.createElement('button'); nb.className = 'none-btn'; nb.textContent = '✓ No mistake'; nb.onclick = () => { open = { i, j: -1, k: 'n', w: '', c: 0 }; draw(); }; st.append(nb); }
+    row.append(no, tx, st);
+    if (res) { const k = document.createElement('div'); k.className = 'key'; k.textContent = 'Answer: ' + L.key; row.append(k); }
+    if (open && open.i === i) row.append(panel(L));
+    box.append(row);
+  });
+  const tot = P.total(S, Object.fromEntries(Object.entries(M.ans).filter(([i]) => showResult(+i))));
+  $('#score').textContent = '⭐ ' + tot;
+}
+function panel(L) {
+  const p = document.createElement('div'); p.className = 'panel'; const w = open.j >= 0 ? L.toks[open.j].replace(/[^\w'’\-]+$/, '').replace(/^[^\w'’]+/, '') : '';
+  const seg = open.k === 'n' ? '' : `<div class="row seg">
+      <button data-k="c">✏️ Change '${P.esc(w)}'</button><button data-k="ab">➕ Add before</button><button data-k="aa">➕ Add after</button><button data-k="d">🗑️ Delete '${P.esc(w)}'</button></div>
+    <div class="row" id="wrow"><input type="text" id="word" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="correct word"></div>`;
+  p.innerHTML = `${open.k === 'n' ? '<div class="q">This line has no mistake.</div>' : ''}${seg}
+    <div class="q">How sure are you?</div>
+    <div class="row sure"><button data-c="50">50%</button><button data-c="80">80%</button><button data-c="100">100%</button></div>
+    <div class="row"><button class="main" id="send">Submit</button><button id="cancel">Cancel</button></div>`;
+  const kOf = () => open.k === 'a' ? (open.after ? 'aa' : 'ab') : open.k;
+  const paint = () => { p.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.k === kOf())); const r = p.querySelector('#wrow'); if (r) r.hidden = open.k === 'd';
+    const inp = p.querySelector('#word'); if (inp) inp.placeholder = open.k === 'c' ? `change '${w}' to…` : 'word to add';
+    p.querySelectorAll('.sure button').forEach(b => b.classList.toggle('on', +b.dataset.c === open.c)); };
+  p.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; open.k = k === 'ab' || k === 'aa' ? 'a' : k; open.after = k === 'aa'; paint(); const x = p.querySelector('#word'); x && open.k !== 'd' && x.focus(); });
+  p.querySelectorAll('.sure button').forEach(b => b.onclick = () => { open.c = +b.dataset.c; paint(); });
+  const inp = p.querySelector('#word'); if (inp) { inp.value = open.w; inp.oninput = () => open.w = inp.value; inp.onkeydown = e => e.key === 'Enter' && p.querySelector('#send').click(); }
+  p.querySelector('#cancel').onclick = () => { open = null; draw(); };
+  p.querySelector('#send').onclick = () => submit(L);
+  paint(); return p;
+}
+async function submit(L) {
+  const o = open, word = String(o.w || '').trim();
+  if ((o.k === 'c' || o.k === 'a') && !word) return toast('Type the correct word first.');
+  if (o.k === 'c' && word.toLowerCase() === L.toks[o.j].toLowerCase().replace(/[^\w'’\-]/g, '')) return toast('That is the same word. Type the correct word.');
+  if (!o.c) return toast('How sure are you? Choose 50%, 80% or 100%.');
+  const a = o.k === 'c' ? { k: 'c', i: o.j, w: word } : o.k === 'd' ? { k: 'd', i: o.j } : o.k === 'n' ? { k: 'n' } : { k: 'a', g: o.j + (o.after ? 1 : 0), w: word };
+  a.c = o.c;
+  if (NET) { try { await NET.answer(o.i, a); } catch (e) { return toast('Could not send. Please try again.'); } }
+  M.ans[o.i] = a; keep(); open = null;
+  if (pace() === 'student') P.blip(P.isRight(L, a)); else toast('Answer sent! Wait for your teacher. 👍');
+  route();
+}
+function finish() {
+  if (!S) { show('join'); $('#go').disabled = true; $('#jmsg').textContent = 'The game is over. Well done! 🎉'; return; }
+  const n = S.lines.length, right = S.lines.filter((L, i) => P.isRight(L, M.ans[i])).length, tot = P.total(S, M.ans);
+  $('#final').textContent = `${right} / ${n}`; $('#fsub').textContent = `mistakes found · ⭐ ${tot} points`;
+  show('end'); P.fanfare(); $('#again').hidden = !!room;
+}
+$('#review').onclick = () => { reviewing = true; show('play'); state.shown = Object.fromEntries(S.lines.map((_, i) => [i, true])); draw(); };
+$('#again').onclick = () => { reviewing = false; M.ans = {}; keep(); show('join'); };
+</script>
+</body>
+</html>
