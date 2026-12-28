@@ -160,6 +160,38 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.6;st
 .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9em}
 .pf button{border:0;background:var(--peach);color:var(--terra-d);border-radius:.6em;font-weight:800;font-size:.75em;padding:.15em .6em}
 .card.img.bare{background:none;box-shadow:none;border-radius:0}
+/* sticker packs */
+.sheet{width:100%;max-width:520px;display:block;margin:0 auto 14px;background:#2E5C48;border-radius:14px;padding:6px}
+.pk1{border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--cream)}
+.sel{border:1px solid #D9C9B9;border-radius:10px;padding:8px;background:#fff;max-width:46%}
+.stks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+.stks>div{position:relative;width:76px;height:76px;background:#2E5C48;border-radius:12px;padding:6px}
+.stks img,.th img{width:100%;height:100%;object-fit:contain;display:block}
+.stks>div button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:1px solid #D9C9B9;background:#fff;padding:0;line-height:1;font-weight:800}
+.addp{border:2px dashed #CDBBAA;background:none;border-radius:12px;min-height:76px;padding:0 14px;font-weight:800;color:var(--terra-d)}
+.has{margin:10px 0 0!important;font-size:14px}.nmx{border:1px solid var(--line);background:#fff;border-radius:14px;padding:1px 10px;margin:2px;font-size:13px;font-weight:700}
+.btn.sm{padding:3px 12px;font-size:13px}
+.packs{display:flex;flex-direction:column;gap:8px}.pc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--cream)}
+.pc b{flex:1}.th{display:flex;gap:5px}.th img{width:44px;height:44px;background:#2E5C48;border-radius:9px;padding:3px}
+/* Pictionary */
+#game{position:fixed;left:6px;right:6px;top:41px;bottom:3px;z-index:30;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:8px}
+#game header{display:flex;align-items:center;gap:16px;flex:none}#game h2{margin:0;font-size:22px;font-weight:800}
+.gclk{flex:1;text-align:center;font-size:38px;line-height:1;font-weight:800;color:var(--terra-d);font-variant-numeric:tabular-nums}.gclk.low{color:#C62F2F}
+.gps{flex:1;min-height:0;display:grid;grid-auto-rows:max-content;gap:10px;justify-content:center;align-content:center}
+.gp{background:var(--paper);border:3px solid var(--c);border-radius:16px;overflow:hidden}
+.gt{background:var(--c);display:flex;align-items:center;gap:10px;padding:1px 12px;height:38px;font-size:19px;white-space:nowrap}.ga{flex:1;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:.85em}.gn{background:#fff;border-radius:20px;min-width:34px;text-align:center;padding:0 9px}
+.gc{position:relative}.gc canvas{width:100%;display:block;background:#2F5E49 url(chalk-green.jpg) center/cover}
+.gv{position:absolute;inset:0;background:#4A3B32;color:#fff;display:none;place-items:center;font-size:22px;font-weight:800}
+.gf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#5E7F4B;color:#fff;border-radius:24px;padding:8px 26px;font-size:clamp(20px,3vw,40px);font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}
+.gf.go{animation:gf 2.6s}@keyframes gf{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}10%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+.gb1{display:flex;align-items:center;gap:6px;height:42px;padding:0 8px}.gh{flex:1;min-width:0;overflow:hidden;font-size:24px;line-height:1;padding-bottom:9px;font-weight:800;letter-spacing:.2em;white-space:pre}
+#game .btn{padding:4px 13px;font-size:14px;white-space:nowrap}
+#game footer{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-weight:800}#game footer .btn{font-size:16px;padding:6px 18px}
+#game footer.rev{flex-direction:column;gap:6px}.rev h1{margin:0;font-size:30px;text-align:center}.rev h1 span{font-weight:700}.rev h1 b{color:var(--terra-d)}
+.gres{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:auto}.gres h1{margin:0;font-size:44px}
+.gres ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:min(620px,92%)}.gres li{display:flex;align-items:center;gap:16px;background:var(--c);border-radius:16px;padding:8px 20px;font-size:26px}.gres li b{flex:1}.gres li i{font-style:normal;font-weight:800}
+#spin{position:fixed;inset:0;z-index:65;background:rgba(74,50,35,.55);display:grid;place-items:center}#spin>div{background:var(--paper);border-radius:28px;padding:22px 30px 28px;width:min(860px,92vw);text-align:center}#spin h2{margin:0 0 16px;font-size:30px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.chips span{border:3px solid var(--line);border-radius:26px;padding:6px 22px;font-size:26px;font-weight:800;background:#fff}.chips .run1{background:#FBE39A;border-color:#E9B949}.chips .got{background:var(--terra);border-color:var(--terra);color:#fff;transform:scale(1.2)}
 /* text */
 .text{padding:.7em 1em;min-height:2.6em}
 .text [contenteditable]{outline:0;user-select:text;cursor:text;min-height:1.4em;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
@@ -243,7 +275,7 @@ function h(tag,props,...kids){const e=document.createElement(tag);
     else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
     else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}
   for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e}
-const P={groups:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 19c0-3.300 2.700-5 6-5s6 1.700 6 5M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .7 3 2.300 3 4.500',
+const P={gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.500 4.500S11 3 12 7M12 7c3 0 5-1 4.500-2.500S13 3 12 7',groups:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 19c0-3.300 2.700-5 6-5s6 1.700 6 5M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .7 3 2.300 3 4.500',
 score:'M4 20V11h4v9M10 20V5h4v15M16 20v-6h4v6',image:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M4 17l5-5 4 4 3-3 4 4M15.500 9h.01',
 dice:'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3M8.500 8.500h.01M12 12h.01M15.500 15.500h.01',
 timer:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 9v4l2.500 1.500M9.500 2.500h5',text:'M5 7V5h14v2M12 5v14M9 19h6',
@@ -262,8 +294,8 @@ const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('classroom-screen',1
   q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
 const tx=(st,mode,f)=>new Promise((r,j)=>{if(!db)return r(null);const t=db.transaction(st,mode),q=f(t.objectStore(st));t.oncomplete=()=>r(q&&q.result);t.onerror=t.onabort=()=>j(t.error)});
 const get=(s,k)=>tx(s,'readonly',o=>o.get(k)),put=(s,k,v)=>tx(s,'readwrite',o=>o.put(v,k)),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k)),keys=s=>tx(s,'readonly',o=>o.getAllKeys());
-let S={v:4,lib:[],use:{},repeat:false,classes:[],cls:null,board:0,imgs:[],vol:.8};
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(flush,250)}
+let S={v:5,packs:[],lib:[],use:{},repeat:false,classes:[],cls:null,board:0,imgs:[],vol:.8};
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(flush,250);if(typeof ctx==='function'&&S.room)ctx()}
 function flush(){clearTimeout(saveT);return put('kv','state',clone(S)).catch(()=>toast('Could not save. The browser storage may be full.'))}
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
 async function url(id){if(mem[id])return mem[id];const b=await get('blobs',id);return b?mem[id]=URL.createObjectURL(b):''}
@@ -273,7 +305,7 @@ async function putBlob(b){const id=uid();await put('blobs',id,b);mem[id]=URL.cre
 const PAL=['#F6C9A8','#BFD9EC','#CFE3B4','#F3C6D3','#F5DE97','#D5C8EA','#B9E0D8','#E3CDB5'];
 const C=()=>S.classes.find(c=>c.id===S.cls),B=()=>{const c=C();return c&&c.boards[Math.min(S.board,c.boards.length-1)]};
 const newBoard=bg=>({id:uid(),bg:bg||'green',widgets:[]});
-const newClass=n=>({id:uid(),name:n,groups:[],pool:[],hits:[],picked:[],scores:{},target:8,step:1,merge:false,boards:[newBoard()]});
+const newClass=n=>({id:uid(),name:n,groups:[],pool:[],hits:[],picked:[],scores:{},target:8,step:1,merge:false,won:{},words:'',used:[],drawn:[],boards:[newBoard()]});
 const newGroup=(i,name)=>({id:uid(),name:name||'Group '+(i+1),color:PAL[i%PAL.length],members:[]});
 const allSt=c=>[...c.groups.flatMap(g=>g.members),...c.pool];
 let sel=null;const rt={};let adding=null,spinning=false;
@@ -382,7 +414,7 @@ function tools(w){const t=h('div',{class:'tools'}),upd=()=>{save();redraw([w.typ
   if(w.type==='score')t.append(
     h('select',{'aria-label':'Who scores',onchange(){w.by=this.value;upd()}},h('option',{value:'groups',selected:w.by==='groups'},'By group'),h('option',{value:'students',selected:w.by==='students'},'By student')),
     h('select',{'aria-label':'Marker',onchange(){w.run=this.value;upd()}},['🚀','🐱','🐟','🐰','🚗','⭐'].map(x=>h('option',{value:x,selected:x===w.run},x))),...scoreTools(),...(w.by==='groups'&&B().widgets.some(x=>x.type==='groups')?[mergeBtn()]:[]));
-  if(w.type==='draw'&&S.room&&DR.D){const st=DR.D.state,set=o=>()=>DR.L.setState(S.room,o);t.append(tb('copy','Copy link',copyLink),tb('edit','Teacher window',teacherWin),tb('eye',st.show?'Hide from class':'Show to class',set({show:!st.show}),{on:st.show}),h('button',{class:'tb'+(st.names!==false?' on':''),title:'Show or hide student names',onclick:set({names:st.names===false})},'Names'),h('button',{class:'tb'+(st.lock?' on':''),title:'Stop students from drawing for now',onclick:set({lock:!st.lock})},st.lock?'Resume':'Pause'),h('button',{class:'tb',onclick:finishDraw},'Finish'))}
+  if(w.type==='draw'&&S.room&&DR.D){const st=DR.D.state,set=o=>()=>DR.L.setState(S.room,o);t.append(tb('copy','Copy link',copyLink),tb('edit','Teacher window',()=>teacherWin()),tb('play','Pictionary',()=>teacherWin('#game'),{title:'Set up a Pictionary game in the teacher window'}),tb('star','Stickers',()=>dlgStickers()),tb('eye',st.show?'Hide from class':'Show to class',set({show:!st.show}),{on:st.show}),h('button',{class:'tb'+(st.names!==false?' on':''),title:'Show or hide student names',onclick:set({names:st.names===false})},'Names'),h('button',{class:'tb'+(st.lock?' on':''),title:'Stop students from drawing for now',onclick:set({lock:!st.lock})},st.lock?'Resume':'Pause'),h('button',{class:'tb',onclick:finishDraw},'Finish'))}
   if(w.type==='image')t.append(tb('zoom','Enlarge',()=>enlarge(w.img)));
   if(w.type==='text'){const cmd=(c,v)=>e=>{e.preventDefault();const d=el(w.id).querySelector('[contenteditable]');if(document.activeElement!==d)d.focus();document.execCommand(c,false,v);w.html=clean(d.innerHTML);save()};
     const size=n=>()=>{w.fs=Math.max(12,Math.min(120,w.fs+n));el(w.id).style.fontSize=w.fs+'px';save()};
@@ -402,7 +434,7 @@ groups(w,c){const k=C();if(!allSt(k).length){c.append(h('div',{class:'empty'},'N
     const i=h('input',{type:'text',class:'newst',maxLength:40,placeholder:'Name, then Enter','aria-label':'New student name',onkeydown(e){if(e.key==='Enter')end(true);if(e.key==='Escape'){e.stopPropagation();i.value='';end()}},onblur:()=>setTimeout(()=>end(),0)});return i};
   const n=k.groups.length;if(n)c.append(h('div',{class:'gg',style:`grid-template-columns:repeat(${colsFor(w,n)},minmax(0,1fr))`},k.groups.map(g=>h('div',{class:'g',style:'--c:'+g.color},
     h('header',{},h('input',{type:'text',value:g.name,maxLength:30,'aria-label':'Group name',title:'Click to rename',onfocus(){this.select()},onkeydown(e){if(e.key==='Enter')this.blur()},oninput(){g.name=this.value;save();redraw(['score'])},onchange(){k.hits=k.hits.filter(id=>!g.members.some(s=>s.id===id));save();paintHits()}}),
-      h('button',{class:'pk',title:'Pick a student from this group','aria-label':'Pick a student from '+g.name,onclick:()=>pickFrom(g.id)},ic('dice'))),!k.merge?null:(()=>{const e=h('div',{class:'gs'},pm(g.id,-1,()=>g.name),h('span',{class:'pts'}),pm(g.id,1,()=>g.name),h('div',{class:'gb'},h('div',{class:'fill'})));e.dataset.pts=g.id;return setPts(e,g.id)})(),mem(g.members,g.id,true),addRow(g.id)))));
+      h('button',{class:'pk',title:'Pick a student from this group','aria-label':'Pick a student from '+g.name,onclick:()=>pickFrom(g.id)},ic('dice')),h('button',{class:'pk',title:'Give a sticker pack','aria-label':'Give a sticker pack to '+g.name,onclick:()=>dlgGive(g.id)},ic('gift'))),!k.merge?null:(()=>{const e=h('div',{class:'gs'},pm(g.id,-1,()=>g.name),h('span',{class:'pts'}),pm(g.id,1,()=>g.name),h('div',{class:'gb'},h('div',{class:'fill'})));e.dataset.pts=g.id;return setPts(e,g.id)})(),mem(g.members,g.id,true),addRow(g.id)))));
   c.append(h('div',{class:'pool'},h('h4',{},n?'Not in a group yet':'Students'),mem(k.pool,'pool'),addRow('pool')),
     h('div',{class:'pickbar'},h('button',{class:'go-b',onclick:()=>pickFrom(null)},'Pick from whole class'),h('label',{title:'When this is off, nobody is picked twice until everyone has had a turn'},h('input',{type:'checkbox',checked:!!S.repeat,onchange(){S.repeat=this.checked;save();redraw(['groups'])}}),'Allow repeats'),h('button',{class:'lnk',onclick(){k.hits=[];save();paintHits()}},'Clear highlights')));
   const nw=c.querySelector('.newst');if(nw)setTimeout(()=>nw.isConnected&&nw.focus(),0)},
@@ -419,7 +451,7 @@ timer(w,c){const r=rt[w.id]=rt[w.id]||{left:w.secs,end:0};const NS='http://www.w
   const turn=(i,d)=>()=>{if(r.end)return;const a=[...str(Math.max(0,Math.ceil(r.left)))].map(Number),m=i===2?6:10;a[i]=(a[i]+d+m)%m;setT((a[0]*10+a[1])*60+a[2]*10+a[3])};
   const N=['tens of minutes','minutes','tens of seconds','seconds'],col=i=>h('div',{class:'dg'},h('button',{'aria-label':'More '+N[i],onclick:turn(i,1)},'+'),dig[i],h('button',{'aria-label':'Fewer '+N[i],onclick:turn(i,-1)},'−'));
   c.append(sv,h('div',{},h('div',{class:'clk'},col(0),col(1),h('i',{},':'),col(2),col(3)),h('div',{class:'pre'},[30,60,90,120,180,300].map(n=>h('button',{title:'Set the timer',onclick:()=>setT(n)},Math.floor(n/60)+':'+two(n%60))))),h('div',{class:'tcol'},go,h('button',{class:'rb',title:'Reset','aria-label':'Reset',onclick(){r.end=0;r.left=w.secs;r.draw()}},ic('stop'))));r.draw()},
-draw(w,c){if(!S.room){c.append(h('div',{class:'empty'},'Students join with a link and draw on their own device.',h('br'),h('br'),h('button',{class:'go-b',onclick:startDraw},'Start drawing time')));return}
+draw(w,c){if(!S.room){c.append(h('div',{class:'empty'},'Students join with a link and draw on their own device.',h('br'),h('br'),h('button',{class:'go-b',onclick:startDraw},'Start drawing time'),h('br'),h('br'),h('button',{class:'lnk',style:'margin:0',onclick:()=>dlgStickers()},'Sticker packs')));return}
   if(!DR.D){c.append(h('div',{class:'empty'},DR.err||'Connecting…',DR.err&&h('br'),DR.err&&h('button',{class:'go-b',style:'margin-top:.8em',onclick(){DR.room=null;DR.err='';linkDraw()}},'Try again')));linkDraw();return}
   const D=DR.D,n=D.players.length,cnt=h('small',{},`${n} joined, ${D.players.filter(p=>p.done).length} done`);
   if(D.state.show){c.append(h('h3',{},'Our drawings',cnt),n?DR.box:h('div',{class:'empty'},'Waiting for students to join…'))}
@@ -451,17 +483,17 @@ function pickFrom(gid){if(spinning)return;const c=C(),g=c.groups.find(x=>x.id===
 /* ---------- student drawing board ---------- */
 const DR={D:null,L:null,room:null,url:'',qr:null,err:''};
 async function drawLib(){if(DR.L)return DR.L;if(!location.protocol.startsWith('http'))throw new Error('Open Classroom Screen from its web address to use the drawing board.');
-  try{return DR.L=await import('./board.js')}catch(e){console.warn(e);throw new Error('Could not connect. Please check your internet.')}}
+  try{return DR.L=await import('./board.js?v=7')}catch(e){console.warn(e);throw new Error('Could not connect. Please check your internet.')}}
 const drawing=()=>{const b=B();return b&&b.widgets.some(w=>w.type==='draw')};
 const showDraw=()=>{if(drawing()){redraw(['draw']);for(const w of B().widgets)if(w.type==='draw')retool(w)}};
 async function startDraw(ev){const b=ev&&ev.currentTarget;if(b)b.disabled=true;try{const L=await drawLib();S.room=await L.create();save();DR.room=null;DR.D=null;await linkDraw()}catch(e){toast(e.code==='PERMISSION_DENIED'?'The database refused the request.':e.message);if(b)b.disabled=false}}
 async function linkDraw(){const room=S.room;if(!room||DR.room===room)return;DR.room=room;if(DR.stop){DR.stop();DR.stop=null}
   try{const L=await drawLib();DR.url=L.joinUrl(room);DR.qr=await L.qr(DR.url,440);DR.box=h('div',{class:'pans'});DR.paint=L.panels(DR.box,[['Put on board','Put this drawing on the board',p=>putDrawing(p)]]);
-    const stop=await L.watch(room,D=>{if(S.room!==room)return;if(!D){S.room=null;DR.D=null;DR.room=null;save();showDraw();return}const was=DR.D&&DR.D.state;DR.D=D;DR.paint(D);const k=x=>x&&[x.show,x.names,x.lock].join();if(!was||k(was)!==k(D.state))showDraw();else if(drawing())redraw(['draw'])},e=>{DR.err='The connection was refused.';DR.D=null;showDraw()});
+    const stop=await L.watch(room,D=>{if(S.room!==room)return;if(!D){roomGone();S.room=null;DR.D=null;DR.room=null;save();showDraw();return}const was=DR.D&&DR.D.state;DR.D=D;DR.paint(D);if(typeof roomTick==='function')roomTick(D);const k=x=>x&&[x.show,x.names,x.lock].join();if(!was||k(was)!==k(D.state))showDraw();else if(drawing())redraw(['draw'])},e=>{DR.err='The connection was refused.';DR.D=null;showDraw()});
     if(S.room===room)DR.stop=stop;else stop()}
   catch(e){DR.err=e.message;DR.room='failed';showDraw()}}
 async function copyLink(){try{await navigator.clipboard.writeText(DR.url);toast('Link copied. Paste it in the Zoom chat.')}catch(e){dlg('Link for students',h('input',{type:'text',value:DR.url,readOnly:true,onfocus(){this.select()}}))}}
-function teacherWin(){const x=window.open('draw-teacher.html?r='+S.room,'cs-teacher','popup,width=820,height=720');if(!x)toast('The browser blocked the teacher window. Please allow pop-ups for this page.')}
+function teacherWin(tab){const x=window.open('draw-teacher.html?r='+S.room+(tab==='#game'?'#game':'#'),'cs-teacher','popup,width=900,height=760');if(x)x.focus();else toast('The browser blocked the teacher window. Please allow pop-ups for this page.')}
 const onChalk=b=>b.bg==='chalk'||b.bg==='black';
 async function drawPic(p,b){const names=!DR.D||DR.D.state.names!==false,L=await drawLib(),x=await L.picture(p.s,{name:names?p.name:'',solid:!onChalk(b)});if(!x)return null;return{img:await putBlob(x.blob),r:x.r,bare:true,label:names?'Drawing by '+p.name:'Student drawing'}}
 /* the first empty place on the board, or the least covered one */
@@ -471,7 +503,7 @@ async function putDrawing(p){const b=B();if(!b)return;const m=await drawPic(p,b)
 function finishDraw(){const n=DR.D?DR.D.players.filter(p=>p.s.length).length:0;const end=async keep=>{const room=S.room,ps=DR.D?DR.D.players.filter(p=>p.s.length):[];shut();
     if(keep&&ps.length){const c=C(),b=newBoard('chalk');b.name='Drawings';const cols=Math.ceil(Math.sqrt(ps.length*VW/VH)),rows=Math.ceil(ps.length/cols),cw=VW/cols,rh=(VH-20)/rows;let i=0;for(const p of ps){const m=await drawPic(p,b);if(!m)continue;const w=Math.min(cw-24,(rh-24)*m.r);const x=(i%cols)*cw+(cw-w)/2,y=10+Math.floor(i/cols)*rh+(rh-w/m.r)/2;delete m.r;b.widgets.push({id:uid(),type:'image',x:Math.round(x),y:Math.round(y),w:Math.round(w),...m});i++}
       if(b.widgets.length){c.boards.push(b);S.board=c.boards.length-1;sel=null}}
-    if(DR.stop){DR.stop();DR.stop=null}S.room=null;DR.D=null;DR.room=null;for(const c of S.classes)for(const b of c.boards)b.widgets=b.widgets.filter(w=>w.type!=='draw');save();render();toast(keep&&ps.length?'The drawings are on a new board called ‘Drawings’.':'Drawing time is over.');
+    roomGone();if(DR.stop){DR.stop();DR.stop=null}S.room=null;DR.D=null;DR.room=null;for(const c of S.classes)for(const b of c.boards)b.widgets=b.widgets.filter(w=>w.type!=='draw');save();render();toast(keep&&ps.length?'The drawings are on a new board called ‘Drawings’.':'Drawing time is over.');
     try{await DR.L.close(room)}catch(e){console.warn(e);toast('The board is closed here, but the online copy could not be deleted.')}};
   dlg('Finish drawing time?',h('p',{},'Students are disconnected and the online copy of their drawings is deleted. Drawings already on your boards stay until you remove them.'),h('div',{class:'rowf'},n?h('button',{class:'btn p',onclick:()=>end(true)},`Keep all ${n} on a new board`):null,h('button',{class:'btn'+(n?'':' p'),onclick:()=>end(false)},n?'Finish without keeping the rest':'Finish'),h('button',{class:'btn',onclick:shut},'Cancel')))}
 if('BroadcastChannel' in window){const ch=new BroadcastChannel('classroom-screen');ch.onmessage=async e=>{const d=e.data;if(d&&d.type==='put'&&d.room===S.room){const ok=await putDrawing(d.p);ch.postMessage({type:'ok',text:ok?'It is on the blackboard now.':'There is nothing on this drawing yet.'})}}}
@@ -535,7 +567,7 @@ function dlgSounds(){const set=(k,id,on)=>{const a=used(k).filter(x=>x!==id);S.u
           h('td',{},tb('bin','Remove from the list',()=>{stopSound();undoable(m.name+' removed.',()=>{S.lib=S.lib.filter(x=>x!==m);for(const k in S.use){S.use[k]=S.use[k].filter(x=>x!==m.id);if(!S.use[k].length)delete S.use[k]}});dlgSounds()},{iconOnly:1})))))),
     S.lib.length?null:h('p',{style:'margin:14px 0 0'},'Your list is empty. Upload several MP3 files at once, or drop them onto the page.'));d.scrollTop=y}
 function dlgCopy(w){dlg('Copy to another board',h('p',{},'Students and groups stay with their own class. Everything else is copied.'),S.classes.map(c=>h('div',{class:'rowf'},h('strong',{style:'min-width:130px'},c.name),c.boards.map((b,i)=>h('button',{class:'btn',onclick(){const n={...clone(w),id:uid()};if(b===B()){n.x+=40;n.y+=40}b.widgets.push(n);save();shut();render();toast(`Copied to ${c.name}, ${bname(b,i)}.`)}},bname(b,i))))))}
-const refs=()=>new Set([...S.imgs.map(m=>m.id),...S.classes.flatMap(c=>c.boards).flatMap(b=>b.widgets).map(w=>w.img).filter(Boolean),...S.lib.map(m=>m.id),...S.classes.flatMap(c=>c.boards).filter(b=>b.bg.startsWith('img:')).map(b=>b.bg.slice(4))]);
+const refs=()=>new Set([...S.packs.flatMap(p=>p.items),...S.imgs.map(m=>m.id),...S.classes.flatMap(c=>c.boards).flatMap(b=>b.widgets).map(w=>w.img).filter(Boolean),...S.lib.map(m=>m.id),...S.classes.flatMap(c=>c.boards).filter(b=>b.bg.startsWith('img:')).map(b=>b.bg.slice(4))]);
 function dlgBackup(){dlg('Backup',h('p',{},'Your classes, names, scores, images, and sounds are saved only in this browser on this computer. Save a backup file regularly, for example to Google Drive.'),h('p',{},'The file contains student names, so please do not upload it to GitHub.'),h('div',{class:'rowf'},h('button',{class:'btn p',onclick:exportBackup},'Save a backup file'),h('button',{class:'btn',onclick:importBackup},'Open a backup')))}
 async function exportBackup(){const blobs={};for(const id of refs()){const b=await get('blobs',id);if(b)blobs[id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
   const d=new Date(),n=`classroom-screen-backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'classroom-screen',state:S,blobs})],{type:'application/json'})),download:n});document.body.append(a);a.click();a.remove();toast('Backup file saved to your Downloads folder.')}
@@ -551,13 +583,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('#big').style.display='non
 /* ---------- bring data from version 1 up to date ---------- */
 function upgrade(s){for(const c of s.classes){c.hits=c.hits||[];c.picked=c.picked||[];if((s.v||1)<2)for(const b of c.boards){b.widgets=b.widgets.filter(w=>w.type!=='dice');b.widgets.forEach(w=>{if(w.type==='groups')w.w=Math.round(w.w*660/520)})}}
   s.lib=s.lib||[];s.use=s.use||{};for(const k in s.sounds||{}){const o=s.sounds[k];s.lib.push({id:o.id,name:o.name.replace(/\.\w+$/,'').replace(/[-_]+/g,' ')});s.use[k==='dice'?'pick':k]=[o.id]}delete s.sounds;for(const c of s.classes)if(!c.scores){const sw=c.boards.flatMap(b=>b.widgets).filter(w=>w.type==='score');c.scores=Object.assign({},...sw.map(w=>w.scores||{}));c.target=sw.length&&sw[0].target||8;c.step=sw.length&&sw[0].step||1;sw.forEach(w=>{delete w.scores;delete w.target;delete w.step})}
-  s.v=4;return s}
+  s.packs=s.packs||[];for(const c of s.classes){c.won=c.won||{};c.words=c.words||'';c.used=c.used||[];c.drawn=c.drawn||[]}s.v=5;return s}
 
 /* ---------- start ---------- */
-(async()=>{await openDB();const s=await get('kv','state').catch(()=>null);if(s&&s.classes)S=upgrade({...S,...s});
+const booted=(async()=>{await openDB();const s=await get('kv','state').catch(()=>null);if(s&&s.classes)S=upgrade({...S,...s});
   if(db){const r=refs();for(const k of await keys('blobs'))if(!r.has(k))await del('blobs',k)}
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   render();if(!db)toast('This browser is not letting the page save. Your work will be lost when you close it.')})();
 </script>
+<script src="game.js?v=7"></script>
 </body>
 </html>

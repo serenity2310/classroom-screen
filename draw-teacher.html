@@ -23,23 +23,81 @@ header b{font-size:16px;margin-right:auto}
 .pf button{padding:2px 10px;font-size:13px}
 .msg{padding:50px 20px;text-align:center;color:#7A675B;font-size:17px}
 #t{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#4A3B32;color:#fff;border-radius:18px;padding:8px 18px;display:none}
+nav{display:flex;gap:4px;margin-right:auto}nav button{border:0;background:none;font-size:16px;font-weight:800;padding:5px 14px}nav button.on{background:#FAE6D7;color:#9E411D}
+header b{margin:0;font-size:14px}
+#pg{padding:14px;display:none}body.game #pg{display:block}body.game #g,body.game #m,body.game header .dr{display:none!important}
+#pg h2{font-size:16px;margin:16px 0 6px}#pg h2:first-child{margin-top:0}#pg p{margin:4px 0;color:#7A675B;font-weight:600}
+#pg textarea{width:100%;border:1px solid #D9C9B9;border-radius:12px;padding:10px;font:inherit;font-weight:600;background:#fff}
+#pg select{font:inherit;border:1px solid #D9C9B9;border-radius:10px;padding:5px 8px;background:#fff;color:inherit;max-width:190px}
+.op{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.op label{display:flex;gap:6px;align-items:center}
+.tm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #EADFD3;border-left:10px solid var(--c);border-radius:12px;padding:7px 12px;margin:6px 0}.tm b{min-width:110px;font-size:15px}
+button.go{background:#C4552A;border-color:#C4552A;color:#fff;font-size:17px;padding:9px 30px;border-radius:24px;margin-top:16px}button.go:disabled{background:#D9C9B9;border-color:#D9C9B9;cursor:default}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.lc{background:#fff;border:3px solid var(--c);border-radius:14px;overflow:hidden}.lc>div{padding:7px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lc canvas{width:100%;display:block;background:#2F5E49 url(chalk-green.jpg) center/cover}.lc .wd{font-size:21px;font-weight:800;color:#9E411D;flex:1 1 100%}.lc .gs{flex:1 1 100%;color:#7A675B;min-height:1.4em;overflow-wrap:anywhere}
+.ck{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.warn{color:#B3261E!important}
+.gp0{display:flex;flex-wrap:wrap;gap:6px 14px}.gp0 label{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
-<header><b id="n">Student drawings</b><button id="show"></button><button id="names"></button><button id="lock"></button></header>
-<div id="g" data-names="always"></div><div class="msg" id="m">Connecting…</div><div id="t" role="status"></div>
+<header><nav><button id="t1">Drawings</button><button id="t2">Pictionary</button></nav><b id="n"></b><button id="show" class="dr"></button><button id="names" class="dr"></button><button id="lock"></button></header>
+<div id="pg"></div><div id="g" data-names="always"></div><div class="msg" id="m">Connecting…</div><div id="t" role="status"></div>
 <script type="module">
-const $ = s => document.querySelector(s), room = new URLSearchParams(location.search).get('r') || ''; let D, tt, ack;
+const $ = s => document.querySelector(s), room = new URLSearchParams(location.search).get('r') || ''; let D, tt, ack, C = null, L;
 const say = m => { $('#t').textContent = m; $('#t').style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => $('#t').style.display = 'none', 3000); };
-const ch = new BroadcastChannel('classroom-screen'); ch.onmessage = e => { if (e.data.type === 'ok') { clearTimeout(ack); say(e.data.text); } };
+const ch = new BroadcastChannel('classroom-screen'); ch.onmessage = e => { const d = e.data; if (d.type === 'ok') { clearTimeout(ack); say(d.text); } if (d.type === 'ctx' && d.room === room) { const f = !C; C = d; if (f && O.words == null) O.words = d.words || ''; game(); packBtns(); } if (d.type === 'spun') { O.art[d.tid] = d.uid; game(); } };
+const post = o => ch.postMessage({ room, ...o });
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); for (const x of k.flat()) if (x != null && x !== false) e.append(x); return e; };
+/* a small menu on each student for giving a reward pack by hand */
+function packBtns() { if (!C || !D) return; [...$('#g').children].forEach((p, i) => { const pl = D.players[i], f = p.querySelector('.pf'); if (!f || !pl) return; let s = f.querySelector('select'); const k = C.packs.map(x => x.id + x.name).join(); if (!C.packs.length) { if (s) s.remove(); return; } if (s && s.dataset.k === k) { s.dataset.u = pl.name; return; } if (s) s.remove(); s = el('select', { style: 'font:inherit;font-size:13px;border:1px solid #D9C9B9;border-radius:16px;padding:2px 6px;background:#fff;max-width:120px' }, el('option', { value: '', textContent: 'Give pack…' }), C.packs.map(x => el('option', { value: x.id, textContent: x.name }))); s.setAttribute('aria-label', 'Give a sticker pack'); s.dataset.k = k; s.dataset.u = pl.name; s.onchange = () => { if (s.value) { post({ type: 'gift', name: s.dataset.u, pack: s.value }); say('Pack given to ' + s.dataset.u + '.'); s.value = ''; } }; f.append(s); }); }
+
+/* ---------- Pictionary: set up here, so the class never sees the words ---------- */
+const O = { mode: 'class', words: null, secs: { class: 90, teams: 180 }, typed: true, hint: true, art: {}, who: {} }; let sig = '', live = {};
+try { Object.assign(O, JSON.parse(localStorage.getItem('cs_pict') || '{}')); O.words = null; O.art = {}; O.who = {}; } catch {}
+const keep = () => { try { localStorage.setItem('cs_pict', JSON.stringify({ mode: O.mode, secs: O.secs, typed: O.typed, hint: O.hint })); } catch {} };
+const tab = g => { document.body.classList.toggle('game', g); $('#t1').classList.toggle('on', !g); $('#t2').classList.toggle('on', g); sig = ''; game(); };
+$('#t1').onclick = () => tab(false); $('#t2').onclick = () => tab(true); addEventListener('hashchange', () => tab(location.hash === '#game'));
+const nk = s => s.trim().toLowerCase().replace(/\s+/g, ' '), list = t => [...new Set(String(t || '').split(/[\n,;]+/).map(x => x.replace(/^\s*\d+[.)]\s+/, '').trim()).filter(Boolean).map(nk))];
+const grp = p => { if (O.who[p.id] != null) return O.who[p.id]; const s = C.match[p.id], g = s && C.groups.find(g => g.m.includes(s)); return g ? g.id : ''; };
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function game() {
+  if (!document.body.classList.contains('game')) return; const pg = $('#pg'); if (!C || !D || !L) { pg.textContent = 'Connecting to Classroom Screen… Please keep it open in this browser.'; sig = ''; return; } const G = C.game;
+  if (G && G.ph !== 'over') return play(G); const ps = D.players, k = 'set' + JSON.stringify([O.mode, O.art, O.who, ps.map(p => [p.id, p.name, p.on]), C.groups, C.match, C.hits, C.used.length, C.cls, G && G.ph]); if (k === sig) return; const act = document.activeElement; if (act && act.id === 'wl' && sig.startsWith('set')) { act.onblur2 = true; } sig = k;
+  const pickOpts = (id, a) => { const ok = a.some(p => p.id === O.art[id]); if (!ok) { const h = a.find(p => C.match[p.id] && C.hits.includes(C.match[p.id])); O.art[id] = h ? h.id : ''; } const s = el('select', { onchange: () => { O.art[id] = s.value; btn(); } }, el('option', { value: '', textContent: 'Choose the artist' }), a.map(p => el('option', { value: p.id, textContent: p.name + (p.on ? '' : ' (offline)') }))); s.value = O.art[id] || ''; s.setAttribute('aria-label', 'Artist'); return s; };
+  const spin = (id, a) => el('button', { textContent: 'Spin the wheel', title: 'The class sees the wheel on Classroom Screen', disabled: !a.length, onclick: () => post({ type: 'spin', tid: id, ids: a.map(p => p.id) }) });
+  const old = $('#wl'), pos = old && document.activeElement === old ? [old.selectionStart, old.selectionEnd] : null;
+  const ta = el('textarea', { id: 'wl', rows: 6, value: O.words || '', placeholder: 'One word or phrase per line, e.g.\numbrella\nsofa / couch\nbrush your teeth', oninput: () => { O.words = ta.value; count(); btn(); clearTimeout(tt2); tt2 = setTimeout(() => post({ type: 'words', words: O.words }), 400); } });
+  const cnt = el('p'), count = () => { const w = list(O.words), u = w.filter(x => C.used.includes(x)).length, teams = O.mode === 'teams' ? Math.max(1, C.groups.filter(g => O.art[g.id]).length) : 1; cnt.replaceChildren(`${w.length} words` + (u ? `, ${u} already played in this class. ` : '. ')); if (u) cnt.append(el('button', { textContent: 'Play them again', onclick: () => post({ type: 'fresh' }) })); if (O.mode === 'teams' && w.length && w.length - u < teams * 6) cnt.append(el('span', { className: 'warn', textContent: ` For ${teams} teams, ${teams * 6} or more new words work best.` })); };
+  const secs = el('select', { onchange: () => { O.secs[O.mode] = +secs.value; keep(); } }, [30, 60, 90, 120, 180, 240, 300].map(n => el('option', { value: n, textContent: mmss(n) }))); secs.value = O.secs[O.mode];
+  const chk = (key, l) => { const i = el('input', { type: 'checkbox', checked: O[key], onchange: () => { O[key] = i.checked; keep(); } }); return el('label', {}, i, l); }, rad = (v, l) => { const i = el('input', { type: 'radio', name: 'md', checked: O.mode === v, onchange: () => { O.mode = v; keep(); game(); } }); return el('label', {}, i, l); };
+  const start = el('button', { className: 'go', textContent: 'Start the game', onclick: () => { start.disabled = true; post({ type: 'start', mode: O.mode, words: O.words, secs: O.secs[O.mode], typed: O.typed, hint: O.hint, artists: { ...O.art }, who: Object.fromEntries(ps.map(p => [p.id, grp(p)]).filter(x => x[1])) }); O.art = {}; } });
+  const why = el('p', { className: 'warn' }), btn = () => { const m = !ps.length ? 'Waiting for students to join. Send them the link first.' : !list(O.words).length ? 'Type or paste some words.' : O.mode === 'teams' ? !C.groups.length ? 'Make groups on Classroom Screen first.' : C.groups.some(g => O.art[g.id]) ? '' : 'Choose an artist for each group that is playing.' : O.art.all ? '' : 'Choose the artist.'; start.disabled = !!m; why.textContent = m; };
+  pg.replaceChildren(el('h2', { textContent: `1. How to play (${C.cls})` }), el('div', { className: 'op' }, rad('class', 'One artist, the whole class guesses'), rad('teams', 'One artist in each group, all at the same time')),
+    el('h2', { textContent: '2. Words (only you and the artist see them)' }), ta, cnt, el('p', { textContent: 'Accept two answers with a slash, e.g. sofa / couch.' }),
+    el('h2', { textContent: '3. Rules' }), el('div', { className: 'op' }, el('label', {}, O.mode === 'teams' ? 'Time for the round' : 'Time for each word', secs), chk('typed', 'Students can type their answers'), chk('hint', 'Show the number of letters')),
+    el('h2', { textContent: O.mode === 'teams' ? '4. Artists' : '4. Artist' }), ...(O.mode === 'teams' ? C.groups.map(g => { const a = ps.filter(p => grp(p) === g.id), d = el('div', { className: 'tm' }, el('b', { textContent: g.name }), pickOpts(g.id, a), spin(g.id, a), el('span', { textContent: a.length ? a.length + ' joined' : 'Nobody has joined yet' })); d.style.setProperty('--c', g.color); return d; }) : [el('div', { className: 'op' }, pickOpts('all', ps), spin('all', ps))]),
+    ...(C.groups.length && ps.length ? [el('details', { open: O.mode === 'teams' && ps.some(p => !grp(p)) }, el('summary', { textContent: 'Which group is each student in?' }), el('div', { className: 'gp0' }, ps.map(p => { const s = el('select', { onchange: () => { O.who[p.id] = s.value; game(); } }, el('option', { value: '', textContent: 'No group' }), C.groups.map(g => el('option', { value: g.id, textContent: g.name }))); s.value = grp(p); return el('label', {}, p.name, s); })))] : []), start, why);
+  count(); btn(); if (pos) { ta.focus(); ta.setSelectionRange(...pos); }
+}
+let tt2;
+function play(G) {
+  const k = 'play' + JSON.stringify([G.id, G.ph, G.rev, C.groups.map(g => g.id + g.name), G.ph === 'reveal' && D.players.map(p => p.id)]);
+  if (k !== sig) { sig = k; live = {}; const ck = live.ck = el('span', { className: 'ck' }); const top = el('div', { className: 'op', style: 'margin-bottom:12px' }, ck, el('button', { textContent: 'End game', onclick: () => post({ type: 'end' }) }));
+    const box = el('div', { className: 'lv' }); for (const t of G.T) { const v = live[t.id] = { cv: el('canvas', { width: 500, height: 400 }), wd: el('span', { className: 'wd' }), gs: el('span', { className: 'gs' }), hd: el('b'), hide: el('button', { onclick: () => post({ type: 'hide', tid: t.id }) }) }; const c = el('div', { className: 'lc' }, el('div', {}, v.hd, v.wd), v.cv, el('div', {}, v.gs, ...(G.ph === 'play' ? [G.mode === 'teams' && el('button', { className: 'on', textContent: '✓ Correct', onclick: () => post({ type: 'correct', tid: t.id }) }), el('button', { textContent: 'Skip', onclick: () => post({ type: 'skip', tid: t.id }) }), v.hide] : []))); c.style.setProperty('--c', t.color); box.append(c); }
+    const more = []; if (G.mode === 'class' && G.ph === 'play') more.push(el('h2', { textContent: 'Who got it?' }), el('div', { className: 'op' }, (C.groups.length ? C.groups : [{ id: null, name: 'Correct' }]).map(g => el('button', { textContent: g.name, onclick: () => post({ type: 'correct', tid: 'all', gid: g.id }) }))));
+    if (G.ph === 'reveal') { const s = el('select', {}, D.players.map(p => el('option', { value: p.id, textContent: p.name }))); more.push(el('h2', { textContent: `The answer was ‘${G.rev.w}’. Next artist` }), el('div', { className: 'op' }, s, el('button', { className: 'on', textContent: 'Start with this artist', onclick: () => post({ type: 'next', uid: s.value }) }), el('button', { textContent: 'Spin the wheel', onclick: () => post({ type: 'next', uid: 'spin' }) }))); }
+    $('#pg').replaceChildren(top, box, ...more); }
+  live.end = G.ph === 'play' ? G.end : 0; clk();
+  for (const t of G.T) { const v = live[t.id], p = D.players.find(p => p.id === t.artist); v.hd.textContent = `${G.mode === 'teams' ? t.name + ' · ' : ''}${t.an}${G.mode === 'teams' ? ' · ' + t.n : ''}`; v.wd.textContent = G.ph === 'play' ? t.word || 'All words done' : ''; v.gs.textContent = t.guess ? 'Last answer: ' + t.guess : ''; v.hide.textContent = t.hide ? 'Show' : 'Hide'; const a = p ? p.p : [], s = L.sigOf(a) + (p ? p.id : ''); if (v.s !== s) { v.s = s; L.paint(v.cv, a.map(L.unpack).filter(Boolean)); } }
+}
+const clk = () => { if (live.ck && L) live.ck.textContent = live.end ? mmss(Math.max(0, Math.ceil((live.end - L.now()) / 1000))) : ''; }; setInterval(clk, 250);
+tab(location.hash === '#game');
 try {
-  const L = await import('./board.js');
+  L = await import('./board.js?v=7'); post({ type: 'hello' });
   const put = p => { ch.postMessage({ type: 'put', room, p }); clearTimeout(ack); ack = setTimeout(() => say('Classroom Screen is not open in this browser.'), 2500); };
   const draw = L.panels($('#g'), [['Put on board', 'Put this drawing on the blackboard', put], ['Clear', 'Clear this drawing', p => L.wipe(room, p.id)], ['Remove', 'Remove this student from the board', p => confirm(`Remove ${p.name}? Their drawing is deleted and they cannot join again.`) && L.kick(room, p.id)]]);
   const T = (id, on, off, k, d) => { const v = D.state[k] ?? d; $(id).textContent = v ? on : off; $(id).classList.toggle('on', !!v); $(id).onclick = () => L.setState(room, { [k]: !v }); };
-  await L.watch(room, d => { if (!d) { $('#g').replaceChildren(); $('#m').style.display = 'block'; $('#m').textContent = 'This drawing board is closed. You can close this window.'; document.querySelectorAll('header button').forEach(b => b.hidden = true); return; }
+  await L.watch(room, d => { if (!d) { $('#g').replaceChildren(); $('#m').style.display = 'block'; $('#m').textContent = 'This drawing board is closed. You can close this window.'; document.body.classList.remove('game'); document.querySelectorAll('header button').forEach(b => b.hidden = true); return; }
     D = d; const n = d.players.length; $('#n').textContent = `${n} joined, ${d.players.filter(p => p.done).length} done`; $('#m').style.display = n ? 'none' : 'block'; $('#m').textContent = 'Waiting for students to join…';
-    T('#show', 'Showing to class', 'Show to class', 'show', false); T('#names', 'Names on', 'Names off', 'names', true); T('#lock', 'Drawing paused', 'Pause drawing', 'lock', false); draw(d); }, () => { $('#m').style.display = 'block'; $('#m').textContent = 'The connection was refused. Please close this window and open it again.'; });
+    T('#show', 'Showing to class', 'Show to class', 'show', false); T('#names', 'Names on', 'Names off', 'names', true); T('#lock', 'Drawing paused', 'Pause drawing', 'lock', false); draw(d); packBtns(); game(); }, () => { $('#m').style.display = 'block'; $('#m').textContent = 'The connection was refused. Please close this window and open it again.'; });
 } catch (e) { console.warn(e); $('#m').textContent = 'Could not connect. Please check your internet and refresh.'; }
 </script>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Drawing board | Miss Christy's English Studio</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -32,18 +32,35 @@ footer{flex-wrap:wrap;justify-content:center;padding-bottom:calc(8px + env(safe-
 .er{color:#B3261E!important;min-height:1.3em;margin:12px 0 0!important}
 #veil{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
 #veil b{background:#FFFDFA;border-radius:20px;padding:12px 24px;font-size:18px}
+#who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .p{padding:5px 18px;border-radius:18px}
+#gbar{background:#FAE6D7;display:flex;align-items:center;gap:10px;padding:6px 12px;min-height:46px;flex:none;font-size:18px}
+#gbar>div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}#gbar .w{font-size:22px;color:#9E411D;font-weight:800}#gbar .hn{display:block;font-size:20px;letter-spacing:.22em;white-space:pre-wrap}
+#gbar time{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}#gbar time.low{color:#C62F2F}
+#ans{flex:1;min-width:0;border:2px solid #E2D4C5;border-radius:14px;padding:9px 14px;font-size:19px;background:#fff;user-select:text;-webkit-user-select:text}
+#fb{flex:1 1 100%;text-align:center;font-size:17px;min-height:1.4em;overflow-wrap:anywhere}#fb.ok{color:#48633A}#fb.near{color:#9E411D}#fb code{font:800 20px Nunito,sans-serif;letter-spacing:.2em;white-space:pre-wrap}
+#tray{position:absolute;left:8px;right:8px;bottom:8px;max-height:72%;overflow:auto;background:#FFFDFA;border-radius:18px;padding:10px 14px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:3;overscroll-behavior:contain}
+#tray h2{font-size:16px;margin:8px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}#tray .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px}
+#tray .g button{border:0;background:#2F5E49;border-radius:12px;padding:5px;aspect-ratio:1;overflow:hidden}#tray canvas,#tray img{width:100%;height:100%;object-fit:contain;display:block}#tray .lk button{filter:grayscale(1);opacity:.45;cursor:default}
+#tray form{display:flex;gap:8px}#tray form input{flex:1;min-width:0;border:2px solid #E2D4C5;border-radius:12px;padding:9px 12px;font-size:19px;user-select:text;-webkit-user-select:text}
+.xb{border:0;background:#FAE6D7;border-radius:50%;width:34px;height:34px;font-weight:800;flex:none}
+#sel{position:absolute;border:2px dashed #FFE27A;border-radius:8px;pointer-events:none;z-index:2}#sel button{position:absolute;pointer-events:auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#C4552A;color:#fff;font-weight:800;padding:0;touch-action:none;display:grid;place-items:center}
+#sel .d{left:-18px;top:-18px}#sel .r{right:-18px;bottom:-18px;cursor:nwse-resize}
+#pop{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,30,24,.45);z-index:5}#pop .card h1{font-size:23px}#pop .th{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}#pop .th canvas{width:64px;height:64px;object-fit:contain}
+@media (max-width:480px){footer{gap:6px;padding-left:6px;padding-right:6px}.col{width:30px;height:30px}.t{min-width:38px;height:36px;padding:0 8px;font-size:14px}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header hidden><span id="who"></span><span id="net"></span></header>
+<div id="gbar" hidden></div>
 <main><div class="card" id="box"><h1>Drawing board</h1><p>Loading…</p></div><canvas id="cv" hidden aria-label="Your drawing board"></canvas><div id="veil"><b></b></div></main>
 <footer hidden></footer>
 <script type="module">
 const $ = s => document.querySelector(s), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 const room = new URLSearchParams(location.search).get('r') || '', box = $('#box');
 const say = (h, p) => { $('header').hidden = $('footer').hidden = $('#cv').hidden = true; $('#veil').style.display = 'none'; box.hidden = false; box.replaceChildren(el('h1', { textContent: h }), el('p', { textContent: p })); };
-let L; try { L = await import('./board.js'); } catch { say('Could not connect', 'Please check your internet and refresh this page.'); throw 0; }
+let L; try { L = await import('./board.js?v=7'); } catch { say('Could not connect', 'Please check your internet and refresh this page.'); throw 0; }
 if (!/^d[a-z0-9]{9}$/.test(room)) say('This link is not complete', 'Please ask your teacher for the link again.'); else askName();
 
 function askName() {
@@ -56,40 +73,115 @@ function askName() {
   b.onclick = go; n.onkeydown = k => { if (k.key === 'Enter') go(); };
 }
 
-let A, S = {}, state = { phase: 'open' }, cur = null, key = 0, col = 0, size = 1, done = false, over = false, sent = 0, timer;
+let A, S = {}, P = {}, M = {}, state = { phase: 'open' }, cur = null, key = 0, col = 0, size = 1, done = false, over = false, sent = 0, timer;
+let mode = 'free', tool = 'draw', pick = null, game = null, word = null, packs = {}, won = null, stop = null, following = '', guessN = 0, lastRes = null, lastWord = null, note = '';
 const early = []; let on = ev => early.push(ev);
+const nums = o => Object.keys(o).map(Number).sort((a, b) => a - b);
+const objOf = v => Array.isArray(v) ? Object.fromEntries(Object.entries(v).filter(x => x[1])) : v || {};
+const told = k => { try { if (sessionStorage.getItem('cs_' + k)) return true; sessionStorage.setItem('cs_' + k, 1); } catch {} return false; };
+const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+/* keep the page above the on-screen keyboard */
+if (window.visualViewport) { const vv = visualViewport, f = () => { document.body.style.height = vv.scale > 1.01 ? '' : vv.height + 'px'; scrollTo(0, 0); dispatchEvent(new Event('fit')); }; vv.addEventListener('resize', f); }
+
 function start(name, api) {
-  A = api; box.hidden = true; $('header').hidden = $('footer').hidden = $('#cv').hidden = false; $('#who').textContent = name;
-  const f = $('footer'), cols = L.COLOURS.map((c, i) => el('button', { className: 'col', style: 'background:' + c, title: 'Chalk', onclick: () => { col = i; mark(); } })), rub = el('button', { className: 't', textContent: 'Eraser', onclick: () => { col = L.ERASE; mark(); } });
+  A = api; guessN = Date.now(); box.hidden = true; $('header').hidden = $('footer').hidden = $('#cv').hidden = false; $('#who').textContent = name;
+  const f = $('footer'), B = (label, fn, cls = 't') => el('button', { className: cls, textContent: label, onclick: fn });
+  const cols = L.COLOURS.map((c, i) => el('button', { className: 'col', style: 'background:' + c, title: 'Chalk', onclick: () => { col = i; if (pick != null && M[pick]) { const o = L.unpack(M[pick]); if (o && o.k === 'T') { o.c = i; write(pick, o); return mark(); } } drawing(); } })), rub = B('Eraser', () => { col = L.ERASE; drawing(); });
   ['White', 'Yellow', 'Pink', 'Blue', 'Green', 'Orange'].forEach((n, i) => cols[i].setAttribute('aria-label', n + ' chalk'));
-  const szs = L.SIZES.map((s, i) => { const d = el('i', { style: `width:${6 + i * 6}px;height:${6 + i * 6}px` }), b = el('button', { className: 't sz', title: ['Thin', 'Medium', 'Thick'][i], onclick: () => { size = i; mark(); } }, d); b.setAttribute('aria-label', ['Thin', 'Medium', 'Thick'][i] + ' line'); return b; });
-  const undo = el('button', { className: 't', textContent: 'Undo', onclick: () => { if (off()) return; const k = Object.keys(S).map(Number).sort((a, b) => a - b).pop(); if (k != null) A.put(k, null); } });
-  let sure; const clr = el('button', { className: 't', textContent: 'Clear', onclick: () => { if (off()) return; if (!sure) { clr.textContent = 'Sure?'; sure = setTimeout(() => { sure = 0; clr.textContent = 'Clear'; }, 2500); return; } clearTimeout(sure); sure = 0; clr.textContent = 'Clear'; A.clear(); } });
-  const fin = el('button', { className: 'p', onclick: () => A.done(!done) });
-  const mark = () => { cols.forEach((b, i) => { b.classList.toggle('on', i === col); b.setAttribute('aria-pressed', i === col); }); rub.classList.toggle('on', col === L.ERASE); rub.setAttribute('aria-pressed', col === L.ERASE); szs.forEach((b, i) => { b.classList.toggle('on', i === size); b.setAttribute('aria-pressed', i === size); }); };
-  f.replaceChildren(...cols, ...szs, rub, undo, clr, fin); mark();
-  const cv = $('#cv');
-  const fit = () => { const m = $('main').getBoundingClientRect(), k = Math.min((m.width - 18) / L.W, (m.height - 18) / L.H); cv.style.width = L.W * k + 'px'; cv.style.height = L.H * k + 'px'; const r = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(L.W * k * r); cv.height = Math.round(L.H * k * r); draw(); };
-  const draw = () => L.paint(cv, [...Object.keys(S).map(Number).sort((a, b) => a - b).filter(k => !cur || k !== key).map(k => L.unpack(S[k])).filter(Boolean), ...(cur ? [cur] : [])]);
-  const off = () => over || state.lock;
+  const szs = L.SIZES.map((s, i) => { const d = el('i', { style: `width:${6 + i * 6}px;height:${6 + i * 6}px` }), b = el('button', { className: 't sz', title: ['Thin', 'Medium', 'Thick'][i], onclick: () => { size = i; drawing(); } }, d); b.setAttribute('aria-label', ['Thin', 'Medium', 'Thick'][i] + ' line'); return b; });
+  const undo = B('Undo', () => { if (off()) return; const k = nums(M).pop(); if (k != null) { if (pick === k) choose(null); A.put(path(), k, null); } });
+  let sure; const clr = B('Clear', () => { if (off()) return; if (!sure) { clr.textContent = 'Sure?'; sure = setTimeout(() => { sure = 0; clr.textContent = 'Clear'; }, 2500); return; } clearTimeout(sure); sure = 0; clr.textContent = 'Clear'; choose(null); A.clear(path()); });
+  const stk = B('Stickers', () => tray('stickers')), txt = B('Text', () => tray('text')), mov = B('Move', () => { closeTray(); tool = 'move'; const k = nums(M).filter(k => /^[ST];/.test(M[k])).pop(); choose(pick != null ? pick : k ?? null); mark(); });
+  const fin = B('Done', () => A.done(!done), 'p'); $('header').append(fin);
+  const path = () => mode === 'artist' ? 'p' : 's';
+  const drawing = () => { closeTray(); tool = 'draw'; choose(null); mark(); };
+  const mark = () => { cols.forEach((b, i) => { b.classList.toggle('on', tool === 'draw' && i === col); b.setAttribute('aria-pressed', i === col); }); const r = tool === 'draw' && col === L.ERASE; rub.classList.toggle('on', r); rub.setAttribute('aria-pressed', r); mov.classList.toggle('on', tool === 'move'); mov.setAttribute('aria-pressed', tool === 'move'); szs.forEach((b, i) => { b.classList.toggle('on', i === size); b.setAttribute('aria-pressed', i === size); }); mov.hidden = mode === 'artist' || !Object.values(M).some(s => /^[ST];/.test(s)); if (mov.hidden && tool === 'move') { tool = 'draw'; mark(); } };
+
+  /* ---------- canvas ---------- */
+  const cv = $('#cv'), g2 = cv.getContext('2d'); let kx = 1;
+  const fit = () => { const m = $('main').getBoundingClientRect(), k = Math.max(.05, Math.min((m.width - 18) / L.W, (m.height - 18) / L.H)); kx = k; cv.style.width = L.W * k + 'px'; cv.style.height = L.H * k + 'px'; const r = Math.min(2, devicePixelRatio || 1), w = Math.round(L.W * k * r), h = Math.round(L.H * k * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } draw(); };
+  const draw = () => { L.paint(cv, [...nums(M).filter(k => !cur || k !== key).map(k => L.unpack(M[k])).filter(Boolean), ...(cur ? [cur] : [])]); frame(); };
+  const off = () => over || state.lock || mode === 'guess' || mode === 'watch';
   const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left - 3) / (r.width - 6) * L.W), Math.round((e.clientY - r.top - 3) / (r.height - 6) * L.H)]; };
-  const send = () => { clearTimeout(timer); timer = 0; if (cur) { sent = Date.now(); A.put(key, L.pack(cur)).catch(() => {}); } };
-  const begin = p => { const ks = Object.keys(S).map(Number); key = Math.max(key, ...ks, 0) + 1; cur = { c: col, w: L.SIZES[size], p }; };
-  let pid = null;
-  cv.onpointerdown = e => { if (pid !== null || off() || e.button) return; if (Object.keys(S).length >= 590) return; e.preventDefault(); pid = e.pointerId; cv.setPointerCapture(pid); begin(pt(e)); if (done) A.done(false); draw(); };
-  cv.onpointermove = e => { if (e.pointerId !== pid || !cur) return; for (const q of (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e])) { const [x, y] = pt(q), n = cur.p.length; if (Math.hypot(x - cur.p[n - 2], y - cur.p[n - 1]) >= 5) cur.p.push(x, y); }
-    if (cur.p.length > 1200) { const l = cur.p.slice(-2); send(); S[key] = L.pack(cur); begin(l); } draw(); if (!timer) timer = setTimeout(send, Math.max(0, 220 - Date.now() + sent)); };
-  const end = e => { if (e.pointerId !== pid) return; pid = null; if (cur) { S = { ...S, [key]: L.pack(cur) }; send(); cur = null; draw(); } };
+  const send = () => { clearTimeout(timer); timer = 0; if (cur) { sent = Date.now(); A.put(path(), key, L.pack(cur)).catch(() => {}); } };
+  const fresh = () => key = Math.max(key, ...nums(M), 0) + 1;
+  const begin = p => { fresh(); cur = { c: col, w: L.SIZES[size], p }; };
+  const drop = () => { clearTimeout(timer); timer = 0; cur = null; pid = null; };
+  const write = (k, o) => { const v = L.pack(o); M[k] = v; draw(); A.put(path(), k, v).catch(() => {}); };
+  let pid = null, grab = null;
+
+  /* ---------- stickers and words: tap to choose, drag to move, pull the corner to resize ---------- */
+  const selBox = el('div', { id: 'sel', hidden: true }), del = el('button', { className: 'd', textContent: '×', onclick: () => { if (pick == null || off()) return; const k = pick; choose(null); A.put(path(), k, null); } }), rz = el('button', { className: 'r', textContent: '⤡' }); del.setAttribute('aria-label', 'Delete'); rz.setAttribute('aria-label', 'Drag to resize'); selBox.append(del, rz); $('main').append(selBox);
+  const choose = k => { pick = k; frame(); };
+  const frame = () => { const o = pick != null && M[pick] && L.unpack(M[pick]); if (!o || !o.k || off()) { selBox.hidden = true; if (!o) pick = null; return; } const [w, h] = L.boxOf(g2, o), r = cv.getBoundingClientRect(), m = $('main').getBoundingClientRect(); selBox.hidden = false; Object.assign(selBox.style, { left: r.left - m.left + 3 + (o.x - w / 2) * kx + 'px', top: r.top - m.top + 3 + (o.y - h / 2) * kx + 'px', width: w * kx + 'px', height: h * kx + 'px' }); };
+  const hit = ([x, y]) => nums(M).reverse().find(k => { const o = L.unpack(M[k]); if (!o || !o.k) return false; const [w, h] = L.boxOf(g2, o); return Math.abs(x - o.x) <= Math.max(w, 60) / 2 && Math.abs(y - o.y) <= Math.max(h, 60) / 2; });
+  let gt = 0; const later = (k, o) => { M[k] = L.pack(o); draw(); if (!gt) gt = setTimeout(() => { gt = 0; if (M[k]) A.put(path(), k, M[k]).catch(() => {}); }, 160); };
+  rz.onpointerdown = e => { if (pick == null || off()) return; e.preventDefault(); rz.setPointerCapture(e.pointerId); const o = L.unpack(M[pick]), k = pick, [cx, cy] = [o.x, o.y], d0 = Math.max(20, Math.hypot(...pt(e).map((v, i) => v - [cx, cy][i]))), w0 = o.w;
+    const mv = m => { const d = Math.hypot(...pt(m).map((v, i) => v - [cx, cy][i])); o.w = Math.max(o.k === 'S' ? 60 : 30, Math.min(o.k === 'S' ? 800 : 240, w0 * d / d0)); later(k, o); }, up = () => { rz.removeEventListener('pointermove', mv); rz.onpointerup = rz.onpointercancel = null; }; rz.addEventListener('pointermove', mv); rz.onpointerup = rz.onpointercancel = up; };
+  const put = o => { if (off()) return; if (nums(M).filter(k => /^[ST];/.test(M[k])).length >= 40) { pop('That is a lot of stickers!', 'Please delete one before you add another.'); return; } const n = nums(M).length; o.x = 420 + n * 47 % 170; o.y = 330 + n * 31 % 140; const k = fresh(); write(k, o); closeTray(); tool = 'move'; choose(k); mark(); if (done) A.done(false); };
+
+  /* ---------- the tray ---------- */
+  let open = ''; const closeTray = () => { open = ''; const t = $('#tray'); if (t) t.remove(); };
+  const picCv = id => { const c = el('canvas', { width: 120, height: 120 }), p = L.pictureOf(id); if (p) { const k = 120 / Math.max(p.width, p.height); c.getContext('2d').drawImage(p, (120 - p.width * k) / 2, (120 - p.height * k) / 2, p.width * k, p.height * k); } return c; };
+  const has = id => packs[id] && (packs[id].k === 'all' || won && won[id]);
+  const tray = what => { if (off()) return; if (open === what) return closeTray(); closeTray(); open = what; const t = el('div', { id: 'tray' }), x = B('×', closeTray, 'xb'); x.setAttribute('aria-label', 'Close');
+    if (what === 'text') { const i = el('input', { maxLength: 40, placeholder: 'Type your words', autocomplete: 'off', enterKeyHint: 'done' }); i.setAttribute('aria-label', 'Your words'); const fm = el('form', { onsubmit: e => { e.preventDefault(); const v = i.value.trim(); if (v) put({ k: 'T', c: col === L.ERASE ? 0 : col, x: 0, y: 0, w: [56, 80, 120][size], t: v }); } }, i, B('Add', () => {}, 'p'), x); t.append(fm); $('main').append(t); i.focus(); return; }
+    const sec = (n, ids, locked, extra) => { const g = el('div', { className: 'g' + (locked ? ' lk' : '') }, ...ids.map(([id, nm]) => { const b = el('button', { title: nm, onclick: () => { if (!locked) put({ k: 'S', id, x: 0, y: 0, w: 220 }); } }, picCv(id)); b.setAttribute('aria-label', nm); if (locked) b.disabled = true; return b; })); t.append(el('h2', {}, el('span', { textContent: n }), ...(extra ? [extra] : [])), g); };
+    const mine = Object.entries(packs), items = p => p.i.split(',').filter(id => L.pictureOf(id)).map((id, k) => [id, p.n + ' ' + (k + 1)]);
+    let first = x; for (const [id, p] of mine.filter(([id]) => has(id)).sort((a, b) => (b[1].k !== 'all') - (a[1].k !== 'all'))) { sec((p.k === 'all' ? '' : '🏆 ') + p.n, items(p), false, first); first = null; }
+    sec('Kiki and friends', L.BASIC.map(b => [b.id, b.n]), false, first); for (const [id, p] of mine) if (p.k === 'reward' && !has(id)) sec('🔒 ' + p.n, items(p), true, el('small', { textContent: 'Win it in class!' }));
+    $('main').append(t); };
+  L.onPicture(() => { draw(); if (open === 'stickers') { open = ''; tray('stickers'); } });
+  const pop = (h, p, ids = []) => { const o = $('#pop'); if (o) o.remove(); const ok = B('OK', () => $('#pop').remove(), 'p'); $('main').append(el('div', { id: 'pop' }, el('div', { className: 'card' }, el('h1', { textContent: h }), el('p', { textContent: p }), el('div', { className: 'th' }, ...ids.map(picCv)), ok))); ok.focus(); };
+
+  /* ---------- drawing with a finger, pen, or mouse ---------- */
+  cv.onpointerdown = e => { if (pid !== null || off() || e.button) return; closeTray(); const p = pt(e);
+    if (tool === 'move') { e.preventDefault(); const k = hit(p); choose(k ?? null); if (k != null) { pid = e.pointerId; cv.setPointerCapture(pid); const o = L.unpack(M[k]); grab = { k, o, dx: o.x - p[0], dy: o.y - p[1] }; } return; }
+    if (nums(M).length >= 590) return; e.preventDefault(); pid = e.pointerId; cv.setPointerCapture(pid); begin(p); if (done) A.done(false); draw(); };
+  cv.onpointermove = e => { if (e.pointerId !== pid) return; if (grab) { const p = pt(e); grab.o.x = Math.max(0, Math.min(L.W, p[0] + grab.dx)); grab.o.y = Math.max(0, Math.min(L.H, p[1] + grab.dy)); return later(grab.k, grab.o); } if (!cur) return; for (const q of (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e])) { const [x, y] = pt(q), n = cur.p.length; if (Math.hypot(x - cur.p[n - 2], y - cur.p[n - 1]) >= 5) cur.p.push(x, y); }
+    if (cur.p.length > 1200) { const l = cur.p.slice(-2); send(); M[key] = L.pack(cur); begin(l); } draw(); if (!timer) timer = setTimeout(send, Math.max(0, 220 - Date.now() + sent)); };
+  const end = e => { if (e.pointerId !== pid) return; pid = null; if (grab) { grab = null; return; } if (cur) { M = { ...M, [key]: L.pack(cur) }; keep(); send(); cur = null; draw(); } };
+  const keep = () => { if (mode === 'artist') P = M; else if (mode === 'free') S = M; };
   cv.onpointerup = cv.onpointercancel = end;
+
+  /* ---------- Pictionary ---------- */
+  const bar = $('#gbar'), clock = el('time'), main_ = el('div'), skip = B('Skip', () => { if (word) A.guess({ q: +word.split('|')[0], n: ++guessN, skip: true }); }); bar.append(main_, skip, clock);
+  const ans = el('input', { id: 'ans', maxLength: 40, placeholder: 'Type your answer', autocomplete: 'off', spellcheck: false, enterKeyHint: 'send' }); ans.setAttribute('aria-label', 'Your answer'); ans.setAttribute('autocorrect', 'off'); ans.setAttribute('autocapitalize', 'off');
+  const fb = el('div', { id: 'fb' }); fb.setAttribute('role', 'status'); const say_ = (t, c = '', h) => { fb.className = c; fb.textContent = t; if (h) fb.append(' ', el('code', { textContent: h })); };
+  const answer = () => { const v = ans.value.trim(), t = team(); if (!v || !t || game.ph !== 'play') return; A.guess({ t: v, q: t.q, n: ++guessN }).catch(() => say_('That was not sent. Please try again.', 'near')); say_('Checking…'); };
+  const go = B('Send', answer, 'p'); go.onpointerdown = e => e.preventDefault(); ans.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); answer(); } };
+  const team = () => game && game.T && (Object.values(game.T).find(t => t.a === A.uid) || game.T[(game.who || {})[A.uid]]);
+  const tick = () => { if (!game || game.ph !== 'play') { clock.textContent = ''; return; } const l = Math.max(0, Math.ceil((game.end - L.now()) / 1000)); clock.textContent = mmss(l); clock.classList.toggle('low', l <= 10); }; setInterval(tick, 250);
+  const setMode = m => { if (m === mode) return; drop(); grab = null; closeTray(); pick = null; mode = m; tool = 'draw'; if (col === L.ERASE) col = 0; M = m === 'artist' ? P : m === 'free' ? S : m === 'watch' && Object.keys(P).length ? P : {}; $('header .p').hidden = m !== 'free'; stk.hidden = txt.hidden = m !== 'free'; f.replaceChildren(...(m === 'guess' ? (game && game.typed ? [fb, ans, go] : [fb]) : m === 'watch' ? [fb] : [...cols, ...szs, rub, undo, clr, stk, txt, mov])); mark(); };
+  const follow = id => { if (following === id) return; following = id; if (stop) { stop(); stop = null; } if (id) stop = A.follow(id, v => { if (mode === 'guess') { M = objOf(v); draw(); } }); };
+  function play() {
+    const t = team(), a = t && t.a === A.uid; let m = 'free'; if (game) m = a && (game.ph === 'play' && !t.out) ? 'artist' : t && !a && game.ph !== 'over' ? 'guess' : 'watch';
+    setMode(m); follow(m === 'guess' ? t.a : ''); bar.hidden = !game; skip.hidden = m !== 'artist'; const line = (...x) => main_.replaceChildren(...x);
+    if (game) { const w = word && word.split('|'); if (m === 'artist') line('Draw: ', el('span', { className: 'w', textContent: w ? w[1] : '…' }));
+      else if (game.ph === 'reveal') { const r = game.rev || {}; line(el('span', { textContent: r.by || r.g ? `🎉 ${r.by || r.g} got it! ` : 'Time’s up! ' }), 'The answer is ', el('span', { className: 'w', textContent: r.w || '' })); }
+      else if (game.ph === 'over') line(t ? `Time’s up! ${t.n}: ${t.s} ${t.s === 1 ? 'word' : 'words'}` : 'Time’s up!');
+      else if (t && t.out) line('Great! Your team has finished all the words.'); else if (t) line(`${t.an || 'Your teammate'} is drawing.`, ...(t.hint ? [el('span', { className: 'hn', textContent: t.hint })] : [])); else line('Pictionary is on. Watch the class screen!');
+      if (m === 'guess') { const live = game.ph === 'play' && !t.out && !t.hide; ans.disabled = go.disabled = !live; if (t.q !== lastWord) { const l = t.last; if (lastWord !== null && l && l.q === t.q - 1) say_(`Correct! It was ‘${l.w}’. Next word!`, 'ok'); else say_(game.typed ? '' : 'Say your answer in Zoom!'); lastWord = t.q; ans.value = ''; } if (game.ph === 'reveal') say_(''); if (!game.typed && !fb.textContent && live) say_('Say your answer in Zoom!'); if (live && game.typed && matchMedia('(pointer:fine)').matches && document.activeElement !== ans) ans.focus(); }
+      else if (m === 'watch') say_(game.ph === 'over' ? 'Look at the class screen for the results.' : ''); } else { lastWord = null; }
+    veil(); tick(); fit(); }
+  const veil = () => { const t = team(), hid = game && t && t.hide && mode !== 'free'; $('#veil').style.display = state.lock || hid ? 'grid' : 'none'; $('#veil b').textContent = 'Look at your teacher!'; };
+
+  let firstWord = true;
   on = ev => {
     if (over) return;
-    if (ev.blocked) { over = true; return say('You have left the board', 'Please ask your teacher if you need to join again.'); }
+    if (ev.blocked) { over = true; closeTray(); selBox.hidden = bar.hidden = true; return say('You have left the board', 'Please ask your teacher if you need to join again.'); }
     if ('net' in ev) $('#net').textContent = ev.net ? '' : 'Reconnecting…';
-    if ('state' in ev) { if (!ev.state || ev.state.phase !== 'open') { over = true; return say('Well done!', 'The drawing board is closed now.'); } state = ev.state; if (state.lock && cur) { S = { ...S, [key]: L.pack(cur) }; send(); cur = null; pid = null; } $('#veil').style.display = state.lock ? 'grid' : 'none'; $('#veil b').textContent = 'Look at your teacher!'; draw(); }
-    if ('s' in ev) { S = Array.isArray(ev.s) ? Object.fromEntries(Object.entries(ev.s).filter(x => x[1])) : ev.s; draw(); }
+    if ('state' in ev) { if (!ev.state || ev.state.phase !== 'open') { over = true; closeTray(); selBox.hidden = bar.hidden = true; const o = $('#pop'); if (o) o.remove(); return say('Well done!', 'The drawing board is closed now.'); } state = ev.state; if (state.lock) { closeTray(); if (cur) { M = { ...M, [key]: L.pack(cur) }; keep(); send(); cur = null; pid = null; } } veil(); draw(); }
+    if ('s' in ev) { S = objOf(ev.s); if (mode === 'free') { M = S; draw(); mark(); } }
+    if ('p' in ev) { P = objOf(ev.p); if (mode === 'artist') { M = P; draw(); } }
     if ('done' in ev) { done = ev.done; fin.textContent = done ? 'Done ✓' : 'Done'; fin.classList.toggle('ok', done); fin.setAttribute('aria-pressed', done); }
+    if ('packs' in ev) packs = ev.packs || {};
+    if ('won' in ev) { const old = won || {}; won = ev.won || {}; for (const id in won) if (won[id] > 1 && won[id] !== old[id] && L.now() - won[id] < 60000 && packs[id] && !told(id + won[id])) pop('You’ve got a new sticker pack! 🎉', packs[id].n, packs[id].i.split(',').slice(0, 4)); if (open === 'stickers') { open = ''; tray('stickers'); } }
+    if ('word' in ev) { const n = ev.word; if (!firstWord && n && n !== word) { drop(); P = {}; if (mode === 'artist') M = P; A.clear('p').catch(() => {}); } firstWord = false; word = n; play(); }
+    if ('game' in ev) { game = ev.game; play(); }
+    if ('res' in ev) { const r = ev.res; if (r && r.n === guessN && r.n !== lastRes) { lastRes = r.n; const m = { no: ['Not that one. Try again!'], close: ['Almost! Check your spelling.', 'near', r.h], extra: ['Almost! You have one letter too many.', 'near'], space: ['Almost! Check the spaces.', 'near'], late: ['Too late for that word!'] }[r.r]; if (m) say_(...m); if (r.r === 'no') ans.select(); } }
   };
-  addEventListener('resize', fit); fit(); early.splice(0).forEach(on);
+  addEventListener('resize', fit); addEventListener('fit', fit); new ResizeObserver(fit).observe($('main')); mode = ''; setMode('free'); fit(); early.splice(0).forEach(on);
 }
 </script>
 </body>
