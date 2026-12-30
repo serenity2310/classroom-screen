@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Error Detectives has moved to Live Quiz</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<style>
+body{margin:0;font-family:Arial,"Microsoft JhengHei",sans-serif;background:#F7F2EA;color:#3B2F25;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.card{background:#fff;border:1px solid #E8DCCB;border-radius:18px;padding:28px;max-width:520px;text-align:center}
+h1{font-size:24px;margin:8px 0}
+p{line-height:1.6;color:#75685A}
+a.btn{display:inline-block;background:#E8784A;color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:12px;margin-top:8px}
+a.small{color:#A9561F;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:48px">🔍</div>
+  <h1>Error Detectives has moved to Live Quiz</h1>
+  <p>Proofreading is now a question type in Live Quiz, with the teacher view, projector view, reports, library and homework links.<br>In <b>Create</b>, choose <b>Proofreading</b> as the question type, or paste a <b>Proof:</b> passage.</p>
+  <a class="btn" href="https://serenity2310.github.io/live-quiz/teacher.html#create">Open Live Quiz ▸</a>
+  <p id="old" hidden><a class="small" id="oldlink" href="proof-teacher-v1.html">Open this old game room in the old version</a></p>
+</div>
+<script>
+var q = location.search;
+if (/[?&]r=/.test(q)) { document.getElementById('old').hidden = false; document.getElementById('oldlink').href = 'proof-teacher-v1.html' + q; }
+</script>
+</body>
+</html>
